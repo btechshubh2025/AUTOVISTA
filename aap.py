@@ -80,8 +80,10 @@ div[data-testid="stDataFrame"]{{border:1px solid var(--av-line);border-radius:12
 [data-testid="stDataFrame"] [role="gridcell"]{{font-size:12px!important}}
 hr{{border-color:var(--av-line)}}
 footer{{visibility:hidden}}
-/* Hide the Streamlit in-app toolbar; Cloud's separate Manage app control is platform-owned. */
-[data-testid="stToolbar"],[data-testid="stDecoration"]{{visibility:hidden!important;height:0!important}}
+/* Keep Streamlit header controls available so the sidebar can always be reopened. */
+[data-testid="stToolbar"]{{visibility:visible!important;display:flex!important}}
+[data-testid="stSidebarCollapsedControl"]{{visibility:visible!important;display:flex!important;z-index:100001!important}}
+[data-testid="stSidebar"]{{visibility:visible!important}}
 @media(max-width:850px){{.block-container{{padding:1rem 1rem 2rem}}.av-title{{font-size:1.65rem}}.av-hero{{padding:18px}}}}
 </style>
 """, unsafe_allow_html=True)
