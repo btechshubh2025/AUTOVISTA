@@ -1,10 +1,14 @@
 # AutoVista — Automotive Sales Intelligence
 
+[![Open the live app](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://autovista.streamlit.app/)
+
 AutoVista is a portfolio project that explores automotive sales data through an interactive Streamlit dashboard. It demonstrates a practical analytics workflow: loading CSV data, cleaning and transforming records, applying filters, calculating business KPIs, visualising trends, and exporting filtered data.
 
 ## Live application
 
-Deploy this repository with Streamlit Community Cloud using **`aap.py`** as the main file.
+**Live demo:** [https://autovista.streamlit.app/](https://autovista.streamlit.app/)
+
+To deploy your own copy, use Streamlit Community Cloud with **`aap.py`** as the main file (see *Deployment on Streamlit Community Cloud* below).
 
 ## Dashboard features
 
@@ -13,7 +17,8 @@ Deploy this repository with Streamlit Community Cloud using **`aap.py`** as the 
 - Brand performance and fuel preference analysis.
 - Vehicle insights covering pricing, engine capacity, mileage and model comparisons.
 - Data Explorer with filtered and full-dataset CSV exports.
-- Sidebar filters for date range, brand, body type, city and fuel type.
+- Four-tab navigation: Sales performance, Vehicle intelligence, Models & catalogue, Data explorer.
+- Sidebar filters for date range, brand, body type, city, fuel type and more, with Apply and Reset controls.
 - CSV upload support for datasets following the included schema.
 
 ## Technology stack
