@@ -340,6 +340,44 @@ footer{{visibility:hidden}}
 [data-baseweb="popover"] [role="option"] * {{
   color:{'#F8FAFC' if DARK else '#101C2C'}!important;
 }}
+
+/* Final unified multiselect surface: prevent white outer + dark inner blocks */
+[data-testid="stSidebar"] [data-baseweb="select"] {{
+  background:transparent!important;
+}}
+[data-testid="stSidebar"] [data-baseweb="select"] > div {{
+  background:{'#172638' if DARK else '#FFFFFF'}!important;
+  border:1px solid {('#52677B' if DARK else '#C7D3DE')}!important;
+  border-radius:11px!important;
+  min-height:46px!important;
+  box-shadow:none!important;
+}}
+[data-testid="stSidebar"] [data-baseweb="select"] > div > div,
+[data-testid="stSidebar"] [data-baseweb="select"] > div > div > div,
+[data-testid="stSidebar"] [data-baseweb="select"] [role="combobox"],
+[data-testid="stSidebar"] [data-baseweb="select"] [data-baseweb="input"] {{
+  background:transparent!important;
+  border-color:transparent!important;
+  box-shadow:none!important;
+}}
+[data-testid="stSidebar"] [data-baseweb="select"] input {{
+  background:transparent!important;
+  color:{'#F8FAFC' if DARK else '#101C2C'}!important;
+  -webkit-text-fill-color:{'#F8FAFC' if DARK else '#101C2C'}!important;
+}}
+[data-testid="stSidebar"] [data-baseweb="select"] [data-baseweb="tag"] {{
+  background:{'#C8F169' if DARK else '#E4F1D5'}!important;
+  border:1px solid {('#C8F169' if DARK else '#B7D49A')}!important;
+}}
+[data-testid="stSidebar"] [data-baseweb="select"] [data-baseweb="tag"] *,
+[data-testid="stSidebar"] [data-baseweb="select"] [data-baseweb="tag"] span {{
+  color:{'#17212B' if DARK else '#29451A'}!important;
+  -webkit-text-fill-color:{'#17212B' if DARK else '#29451A'}!important;
+}}
+[data-testid="stSidebar"] [data-baseweb="select"] svg {{
+  color:{'#D7E2EC' if DARK else '#425466'}!important;
+  fill:{'#D7E2EC' if DARK else '#425466'}!important;
+}}
 </style>
 """, unsafe_allow_html=True)
 
