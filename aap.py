@@ -45,6 +45,17 @@ p,.stCaption{{color:var(--av-muted)}}
 [data-testid="stSidebar"] [data-testid="stDateInput"] input{{background:{'#192633' if DARK else '#FFFFFF'}!important;color:{'#F4F7FA' if DARK else '#17212B'}!important;-webkit-text-fill-color:{'#F4F7FA' if DARK else '#17212B'}!important;border:1px solid {'#405263' if DARK else '#CBD5DF'}!important;border-radius:10px!important}}
 [data-testid="stSidebar"] [data-testid="stDateInput"] input::placeholder{{color:{'#A7B4C0' if DARK else '#667583'}!important;-webkit-text-fill-color:{'#A7B4C0' if DARK else '#667583'}!important}}
 [data-testid="stSidebar"] [data-testid="stDateInput"] button{{background:{'#192633' if DARK else '#FFFFFF'}!important;color:{'#F4F7FA' if DARK else '#17212B'}!important}}
+[data-testid="stSidebar"] [data-testid="stDateInput"] input,
+[data-testid="stSidebar"] [data-testid="stDateInput"] input *{{color:{TEXT}!important;-webkit-text-fill-color:{TEXT}!important;opacity:1!important}}
+[data-testid="stSidebar"] [data-testid="stDateInput"] svg{{fill:{TEXT}!important;color:{TEXT}!important}}
+[data-testid="stSidebar"] [data-testid="stDateInput"] button svg{{fill:{TEXT}!important;color:{TEXT}!important}}
+[data-testid="stSidebar"] [data-testid="stFormSubmitButton"] button,
+[data-testid="stSidebar"] [data-testid="stForm"] button[kind="primaryFormSubmit"],
+[data-testid="stSidebar"] button[kind="primaryFormSubmit"]{{background:{ACCENT}!important;color:{'#11170B' if DARK else '#FFFFFF'}!important;-webkit-text-fill-color:{'#11170B' if DARK else '#FFFFFF'}!important;border:1px solid {ACCENT}!important;border-radius:10px!important;font-weight:800!important;min-height:44px!important;opacity:1!important;visibility:visible!important;box-shadow:0 4px 14px rgba(0,0,0,.14)!important}}
+[data-testid="stSidebar"] [data-testid="stFormSubmitButton"] button *,
+[data-testid="stSidebar"] button[kind="primaryFormSubmit"] *{{color:{'#11170B' if DARK else '#FFFFFF'}!important;-webkit-text-fill-color:{'#11170B' if DARK else '#FFFFFF'}!important;visibility:visible!important;opacity:1!important}}
+[data-testid="stSidebar"] [data-testid="stForm"]{{overflow:visible!important}}
+
 [data-testid="stSidebar"] [data-testid="stFileUploader"] section{{background:{'#172431' if DARK else '#FFFFFF'}!important;border:1px dashed {'#526577' if DARK else '#B8C5D0'}!important;border-radius:12px}}
 [data-testid="stSidebar"] [data-testid="stFileUploader"] button{{background:{ACCENT}!important;color:{'#10150B' if DARK else '#FFFFFF'}!important;border:0!important}}
 [data-baseweb="popover"],[data-baseweb="calendar"]{{background:#fff!important;color:#17212B!important}}
