@@ -230,99 +230,102 @@ if query.strip():
     term = query.strip().lower()
     searchable = filtered[["order_id","product","brand","city","variant"]].astype(str).apply(lambda col: col.str.lower().str.contains(term, na=False))
     filtered = filtered[searchable.any(axis=1)]
+# Persistent page identity: keep the product title visible even when filters return no rows.
+st.markdown('<div class="av-kicker">AUTOMOTIVE MARKET INTELLIGENCE</div><div class="av-title">AutoVista</div><div class="av-subtitle">Mobility Intelligence · Vehicle sales, manufacturer performance and product analytics</div>', unsafe_allow_html=True)
+
 if filtered.empty:
-    st.warning("No records match the selected filters. Adjust the filters in the sidebar.")
-    st.stop()
+    st.warning("No records match the selected filters.")
+    st.info("Your AutoVista dashboard is still available. Clear one or more filters in the sidebar, broaden the date range, or remove the search term to see matching records.")
+else:
+    # Single-page executive report: Overview, insights and data are vertically scrollable.
+    st.markdown('<div class="av-kicker">INDIA AUTOMOTIVE MARKET · EXECUTIVE REPORT</div><div class="av-title">Mobility, in focus.</div><div class="av-subtitle">A connected view of vehicle revenue, manufacturer performance, product intelligence and transaction-level data.</div>', unsafe_allow_html=True)
+    st.markdown(f'<div class="av-hero"><div class="av-hero-tag">AUTOVISTA / MARKET BRIEF</div><div class="av-hero-title">Understand what is driving the road ahead.</div><p class="av-hero-copy">Explore sales performance, compare manufacturers and uncover vehicle preferences from {len(filtered):,} filtered records. Use the controls in the sidebar to refine the entire report.</p></div>', unsafe_allow_html=True)
 
-# Single-page executive report: Overview, insights and data are vertically scrollable.
-st.markdown('<div class="av-kicker">INDIA AUTOMOTIVE MARKET · EXECUTIVE REPORT</div><div class="av-title">Mobility, in focus.</div><div class="av-subtitle">A connected view of vehicle revenue, manufacturer performance, product intelligence and transaction-level data.</div>', unsafe_allow_html=True)
-st.markdown(f'<div class="av-hero"><div class="av-hero-tag">AUTOVISTA / MARKET BRIEF</div><div class="av-hero-title">Understand what is driving the road ahead.</div><p class="av-hero-copy">Explore sales performance, compare manufacturers and uncover vehicle preferences from {len(filtered):,} filtered records. Use the controls in the sidebar to refine the entire report.</p></div>', unsafe_allow_html=True)
+    section("Executive performance", "Core commercial indicators for the selected market and date range")
+    kpis = [
+        ("NET REVENUE", money(filtered.net_sales.sum()), "After applied discounts"),
+        ("VEHICLES SOLD", f"{filtered.quantity.sum():,.0f}", "Units recorded"),
+        ("UNIQUE ORDERS", f"{filtered.order_id.nunique():,}", "Distinct transactions"),
+        ("AVERAGE LIST PRICE", money(filtered.unit_price.mean()), "Average listed vehicle price"),
+    ]
+    cols = st.columns(4)
+    for col, (label, value, note) in zip(cols, kpis):
+        col.markdown(f'<div class="av-kpi"><div class="av-kpi-label">{label}</div><div class="av-kpi-value">{value}</div><div class="av-kpi-note">{note}</div></div>', unsafe_allow_html=True)
 
-section("Executive performance", "Core commercial indicators for the selected market and date range")
-kpis = [
-    ("NET REVENUE", money(filtered.net_sales.sum()), "After applied discounts"),
-    ("VEHICLES SOLD", f"{filtered.quantity.sum():,.0f}", "Units recorded"),
-    ("UNIQUE ORDERS", f"{filtered.order_id.nunique():,}", "Distinct transactions"),
-    ("AVERAGE LIST PRICE", money(filtered.unit_price.mean()), "Average listed vehicle price"),
-]
-cols = st.columns(4)
-for col, (label, value, note) in zip(cols, kpis):
-    col.markdown(f'<div class="av-kpi"><div class="av-kpi-label">{label}</div><div class="av-kpi-value">{value}</div><div class="av-kpi-note">{note}</div></div>', unsafe_allow_html=True)
+    section("Sales performance", "Revenue trends and the shape of the vehicle market")
+    left, right = st.columns([1.45,1])
+    with left:
+        st.markdown('<div class="av-panel"><div class="av-panel-title">Revenue trajectory</div><div class="av-panel-note">Monthly net revenue · INR</div>', unsafe_allow_html=True)
+        monthly = filtered.dropna(subset=["order_date"]).groupby("month",as_index=False).net_sales.sum()
+        fig = px.area(monthly,x="month",y="net_sales",template=PLOT,labels={"month":"Month","net_sales":"Net revenue"},color_discrete_sequence=[ACCENT])
+        fig.update_traces(line_color=ACCENT,fillcolor="rgba(200,241,105,.16)" if DARK else "rgba(82,125,18,.12)",hovertemplate="%{x}<br>₹%{y:,.0f}<extra></extra>")
+        chart_layout(fig,360)
+        st.plotly_chart(fig,use_container_width=True)
+        st.markdown('</div>',unsafe_allow_html=True)
+    with right:
+        st.markdown('<div class="av-panel"><div class="av-panel-title">Vehicle mix</div><div class="av-panel-note">Units by body style</div>', unsafe_allow_html=True)
+        body = filtered.groupby("category",as_index=False).quantity.sum()
+        fig = px.pie(body,names="category",values="quantity",hole=.66,template=PLOT,color_discrete_sequence=PALETTE)
+        fig.update_traces(
+            textposition="inside", textinfo="percent",
+            textfont=dict(color="#17212B" if not DARK else "#10170B", size=12),
+            marker=dict(line=dict(color=SURFACE, width=3)),
+            hovertemplate="<b>%{label}</b><br>%{value:,.0f} vehicles<br>%{percent}<extra></extra>",
+        )
+        fig.update_layout(
+            annotations=[dict(text=f"<b>{filtered.quantity.sum():,.0f}</b><br><span style='font-size:11px'>UNITS</span>",
+                               x=0.5,y=0.5,showarrow=False,font=dict(color=TEXT,size=19))],
+            legend=dict(orientation="h",y=-0.08,x=0.5,xanchor="center",font=dict(color=TEXT,size=11)),
+        )
+        chart_layout(fig,360)
+        st.plotly_chart(fig,use_container_width=True)
+        st.markdown('</div>',unsafe_allow_html=True)
 
-section("Sales performance", "Revenue trends and the shape of the vehicle market")
-left, right = st.columns([1.45,1])
-with left:
-    st.markdown('<div class="av-panel"><div class="av-panel-title">Revenue trajectory</div><div class="av-panel-note">Monthly net revenue · INR</div>', unsafe_allow_html=True)
-    monthly = filtered.dropna(subset=["order_date"]).groupby("month",as_index=False).net_sales.sum()
-    fig = px.area(monthly,x="month",y="net_sales",template=PLOT,labels={"month":"Month","net_sales":"Net revenue"},color_discrete_sequence=[ACCENT])
-    fig.update_traces(line_color=ACCENT,fillcolor="rgba(200,241,105,.16)" if DARK else "rgba(82,125,18,.12)",hovertemplate="%{x}<br>₹%{y:,.0f}<extra></extra>")
-    chart_layout(fig,360)
-    st.plotly_chart(fig,use_container_width=True)
-    st.markdown('</div>',unsafe_allow_html=True)
-with right:
-    st.markdown('<div class="av-panel"><div class="av-panel-title">Vehicle mix</div><div class="av-panel-note">Units by body style</div>', unsafe_allow_html=True)
-    body = filtered.groupby("category",as_index=False).quantity.sum()
-    fig = px.pie(body,names="category",values="quantity",hole=.66,template=PLOT,color_discrete_sequence=PALETTE)
-    fig.update_traces(
-        textposition="inside", textinfo="percent",
-        textfont=dict(color="#17212B" if not DARK else "#10170B", size=12),
-        marker=dict(line=dict(color=SURFACE, width=3)),
-        hovertemplate="<b>%{label}</b><br>%{value:,.0f} vehicles<br>%{percent}<extra></extra>",
-    )
-    fig.update_layout(
-        annotations=[dict(text=f"<b>{filtered.quantity.sum():,.0f}</b><br><span style='font-size:11px'>UNITS</span>",
-                           x=0.5,y=0.5,showarrow=False,font=dict(color=TEXT,size=19))],
-        legend=dict(orientation="h",y=-0.08,x=0.5,xanchor="center",font=dict(color=TEXT,size=11)),
-    )
-    chart_layout(fig,360)
-    st.plotly_chart(fig,use_container_width=True)
-    st.markdown('</div>',unsafe_allow_html=True)
+    left,right = st.columns(2)
+    with left:
+        st.markdown('<div class="av-panel"><div class="av-panel-title">Manufacturer leaderboard</div><div class="av-panel-note">Top 10 manufacturers by net revenue</div>',unsafe_allow_html=True)
+        brand = filtered.groupby("brand",as_index=False).net_sales.sum().nlargest(10,"net_sales").sort_values("net_sales")
+        fig = px.bar(brand,x="net_sales",y="brand",orientation="h",template=PLOT,labels={"net_sales":"Net revenue (₹)","brand":""},color_discrete_sequence=[ACCENT])
+        chart_layout(fig,370)
+        st.plotly_chart(fig,use_container_width=True)
+        st.markdown('</div>',unsafe_allow_html=True)
+    with right:
+        st.markdown('<div class="av-panel"><div class="av-panel-title">Powertrain preference</div><div class="av-panel-note">Vehicle units by fuel type</div>',unsafe_allow_html=True)
+        fuel = filtered.groupby("fuel_type",as_index=False).quantity.sum()
+        fig = px.bar(fuel,x="fuel_type",y="quantity",template=PLOT,labels={"fuel_type":"Powertrain","quantity":"Units"},color="fuel_type",color_discrete_sequence=PALETTE)
+        chart_layout(fig,370,showlegend=False)
+        st.plotly_chart(fig,use_container_width=True)
+        st.markdown('</div>',unsafe_allow_html=True)
 
-left,right = st.columns(2)
-with left:
-    st.markdown('<div class="av-panel"><div class="av-panel-title">Manufacturer leaderboard</div><div class="av-panel-note">Top 10 manufacturers by net revenue</div>',unsafe_allow_html=True)
-    brand = filtered.groupby("brand",as_index=False).net_sales.sum().nlargest(10,"net_sales").sort_values("net_sales")
-    fig = px.bar(brand,x="net_sales",y="brand",orientation="h",template=PLOT,labels={"net_sales":"Net revenue (₹)","brand":""},color_discrete_sequence=[ACCENT])
-    chart_layout(fig,370)
-    st.plotly_chart(fig,use_container_width=True)
-    st.markdown('</div>',unsafe_allow_html=True)
-with right:
-    st.markdown('<div class="av-panel"><div class="av-panel-title">Powertrain preference</div><div class="av-panel-note">Vehicle units by fuel type</div>',unsafe_allow_html=True)
-    fuel = filtered.groupby("fuel_type",as_index=False).quantity.sum()
-    fig = px.bar(fuel,x="fuel_type",y="quantity",template=PLOT,labels={"fuel_type":"Powertrain","quantity":"Units"},color="fuel_type",color_discrete_sequence=PALETTE)
-    chart_layout(fig,370,showlegend=False)
-    st.plotly_chart(fig,use_container_width=True)
-    st.markdown('</div>',unsafe_allow_html=True)
+    section("Vehicle intelligence", "Compare price positioning, engineering specifications and popular models")
+    left,right = st.columns(2)
+    with left:
+        st.markdown('<div class="av-panel"><div class="av-panel-title">Average price by body style</div><div class="av-panel-note">Listed price comparison · INR</div>',unsafe_allow_html=True)
+        spec = filtered.groupby("category",as_index=False).unit_price.mean().sort_values("unit_price",ascending=False)
+        fig = px.bar(spec,x="category",y="unit_price",template=PLOT,color="category",labels={"unit_price":"Average price (₹)","category":"Body style"},color_discrete_sequence=PALETTE)
+        chart_layout(fig,350,showlegend=False)
+        st.plotly_chart(fig,use_container_width=True)
+        st.markdown('</div>',unsafe_allow_html=True)
+    with right:
+        st.markdown('<div class="av-panel"><div class="av-panel-title">Engine size vs efficiency</div><div class="av-panel-note">Engine displacement and mileage by powertrain</div>',unsafe_allow_html=True)
+        fig = px.scatter(filtered,x="engine_cc",y="mileage_kmpl",color="fuel_type",size="horsepower",hover_name="product",template=PLOT,labels={"engine_cc":"Engine (cc)","mileage_kmpl":"Mileage (km/l)","fuel_type":"Powertrain"},color_discrete_sequence=PALETTE)
+        chart_layout(fig,350)
+        st.plotly_chart(fig,use_container_width=True)
+        st.markdown('</div>',unsafe_allow_html=True)
 
-section("Vehicle intelligence", "Compare price positioning, engineering specifications and popular models")
-left,right = st.columns(2)
-with left:
-    st.markdown('<div class="av-panel"><div class="av-panel-title">Average price by body style</div><div class="av-panel-note">Listed price comparison · INR</div>',unsafe_allow_html=True)
-    spec = filtered.groupby("category",as_index=False).unit_price.mean().sort_values("unit_price",ascending=False)
-    fig = px.bar(spec,x="category",y="unit_price",template=PLOT,color="category",labels={"unit_price":"Average price (₹)","category":"Body style"},color_discrete_sequence=PALETTE)
-    chart_layout(fig,350,showlegend=False)
-    st.plotly_chart(fig,use_container_width=True)
-    st.markdown('</div>',unsafe_allow_html=True)
-with right:
-    st.markdown('<div class="av-panel"><div class="av-panel-title">Engine size vs efficiency</div><div class="av-panel-note">Engine displacement and mileage by powertrain</div>',unsafe_allow_html=True)
-    fig = px.scatter(filtered,x="engine_cc",y="mileage_kmpl",color="fuel_type",size="horsepower",hover_name="product",template=PLOT,labels={"engine_cc":"Engine (cc)","mileage_kmpl":"Mileage (km/l)","fuel_type":"Powertrain"},color_discrete_sequence=PALETTE)
-    chart_layout(fig,350)
-    st.plotly_chart(fig,use_container_width=True)
-    st.markdown('</div>',unsafe_allow_html=True)
+    section("Manufacturer & model performance", "Top 15 model combinations by vehicle volume")
+    model_summary = filtered.groupby(["brand","product","segment"],as_index=False).agg(units=("quantity","sum"),net_revenue=("net_sales","sum"),average_price=("unit_price","mean")).sort_values("units",ascending=False).head(15)
+    show_table(model_summary, height=390)
 
-section("Manufacturer & model performance", "Top 15 model combinations by vehicle volume")
-model_summary = filtered.groupby(["brand","product","segment"],as_index=False).agg(units=("quantity","sum"),net_revenue=("net_sales","sum"),average_price=("unit_price","mean")).sort_values("units",ascending=False).head(15)
-show_table(model_summary, height=390)
+    section("Vehicle specification catalogue", "Distinct model and variant combinations in the selected dataset")
+    spec_cols = ["brand","product","segment","category","model_year","variant","fuel_type","transmission","engine_cc","horsepower","mileage_kmpl","exterior_color","seating_capacity","unit_price"]
+    show_table(filtered[spec_cols].drop_duplicates().sort_values(["brand","product"]), height=430)
 
-section("Vehicle specification catalogue", "Distinct model and variant combinations in the selected dataset")
-spec_cols = ["brand","product","segment","category","model_year","variant","fuel_type","transmission","engine_cc","horsepower","mileage_kmpl","exterior_color","seating_capacity","unit_price"]
-show_table(filtered[spec_cols].drop_duplicates().sort_values(["brand","product"]), height=430)
+    section("Transaction data explorer", f"{len(filtered):,} filtered transactions · inspect and export the underlying data")
+    transaction_cols = ["order_date","order_id","brand","product","category","segment","model_year","variant","fuel_type","transmission","engine_cc","horsepower","mileage_kmpl","exterior_color","seating_capacity","city","quantity","unit_price","discount_rate","net_sales"]
+    show_table(filtered[transaction_cols], height=470)
+    d1,d2 = st.columns(2)
+    d1.download_button("Download filtered transactions",filtered.to_csv(index=False).encode("utf-8"),"autovista_filtered.csv","text/csv",use_container_width=True)
+    d2.download_button("Download complete dataset",df.to_csv(index=False).encode("utf-8"),"autovista_full_dataset.csv","text/csv",use_container_width=True)
 
-section("Transaction data explorer", f"{len(filtered):,} filtered transactions · inspect and export the underlying data")
-transaction_cols = ["order_date","order_id","brand","product","category","segment","model_year","variant","fuel_type","transmission","engine_cc","horsepower","mileage_kmpl","exterior_color","seating_capacity","city","quantity","unit_price","discount_rate","net_sales"]
-show_table(filtered[transaction_cols], height=470)
-d1,d2 = st.columns(2)
-d1.download_button("Download filtered transactions",filtered.to_csv(index=False).encode("utf-8"),"autovista_filtered.csv","text/csv",use_container_width=True)
-d2.download_button("Download complete dataset",df.to_csv(index=False).encode("utf-8"),"autovista_full_dataset.csv","text/csv",use_container_width=True)
-
-st.markdown(f'<div style="border-top:1px solid {LINE};margin-top:34px;padding-top:16px;color:{MUTED};font-size:.7rem">AUTOVISTA · MOBILITY INTELLIGENCE &nbsp; / &nbsp; PYTHON · PANDAS · PLOTLY · STREAMLIT<br>Portfolio demonstration uses synthetic sales data. Vehicle specifications are illustrative, not official manufacturer claims.</div>',unsafe_allow_html=True)
+    st.markdown(f'<div style="border-top:1px solid {LINE};margin-top:34px;padding-top:16px;color:{MUTED};font-size:.7rem">AUTOVISTA · MOBILITY INTELLIGENCE &nbsp; / &nbsp; PYTHON · PANDAS · PLOTLY · STREAMLIT<br>Portfolio demonstration uses synthetic sales data. Vehicle specifications are illustrative, not official manufacturer claims.</div>',unsafe_allow_html=True)
