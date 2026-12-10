@@ -36,9 +36,11 @@ html,body,[class*="css"]{{font-family:'DM Sans',sans-serif}}
 h1,h2,h3,h4,p,label,span,small,div{{}}
 h1,h2,h3{{color:var(--av-text)!important;font-family:'Space Grotesk',sans-serif}}
 p,.stCaption{{color:var(--av-muted)}}
-[data-testid="stSidebar"]{{background:{'#0E1721' if DARK else '#172432'}!important;border-right:1px solid {LINE}}}
-[data-testid="stSidebar"] *{{color:#EAF0F5}}
-[data-testid="stSidebar"] label{{color:#D5DEE6!important}}
+[data-testid="stSidebar"]{{background:{'#111B26' if DARK else '#FFFFFF'}!important;border-right:1px solid {LINE};box-shadow:{'5px 0 24px rgba(0,0,0,.12)' if DARK else '3px 0 18px rgba(20,35,50,.05)'}}}
+[data-testid="stSidebar"] *{{color:{TEXT}}}
+[data-testid="stSidebar"] label,[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p{{color:{TEXT}!important}}
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"] *{{color:{MUTED}!important}}
+[data-testid="stSidebar"] [data-testid="stWidgetLabel"] *{{color:{MUTED}!important}}
 [data-testid="stSidebar"] [data-baseweb="select"]>div,
 [data-testid="stSidebar"] [data-testid="stDateInput"] input{{background:{'#192633' if DARK else '#FFFFFF'}!important;color:{'#F4F7FA' if DARK else '#17212B'}!important;-webkit-text-fill-color:{'#F4F7FA' if DARK else '#17212B'}!important;border:1px solid {'#405263' if DARK else '#CBD5DF'}!important;border-radius:10px!important}}
 [data-testid="stSidebar"] [data-testid="stDateInput"] input::placeholder{{color:{'#A7B4C0' if DARK else '#667583'}!important;-webkit-text-fill-color:{'#A7B4C0' if DARK else '#667583'}!important}}
@@ -54,8 +56,8 @@ p,.stCaption{{color:var(--av-muted)}}
 [data-baseweb="tag"] *{{color:#10150B!important}}
 .av-brand{{display:flex;align-items:center;gap:12px;padding:7px 2px 25px}}
 .av-mark{{width:43px;height:43px;border-radius:14px;background:{ACCENT};color:#111!important;display:grid;place-items:center;font-size:25px;font-weight:800}}
-.av-brand-name{{font-family:'Space Grotesk';font-size:1.18rem;font-weight:700;letter-spacing:1.5px;color:#fff}}
-.av-brand-sub{{font-size:.58rem;letter-spacing:1.8px;color:#A8B7C5}}
+.av-brand-name{{font-family:'Space Grotesk';font-size:1.18rem;font-weight:700;letter-spacing:1.5px;color:{TEXT}}}
+.av-brand-sub{{font-size:.58rem;letter-spacing:1.8px;color:{MUTED}}}
 .av-kicker{{font-size:.67rem;letter-spacing:2px;text-transform:uppercase;color:{ACCENT};font-weight:800}}
 .av-title{{font-family:'Space Grotesk';font-size:2.15rem;line-height:1.15;font-weight:700;color:var(--av-text);margin:6px 0}}
 .av-subtitle{{color:var(--av-muted);font-size:.91rem}}
