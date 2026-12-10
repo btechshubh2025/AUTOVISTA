@@ -1,0 +1,19 @@
+order_date,order_id,city,category,product,quantity,unit_price,discount_rate
+2026-01-04,ORD1001,Jaipur,Electronics,Wireless Mouse,2,599,0.05
+2026-01-09,ORD1002,Delhi,Home,Desk Lamp,1,899,0.0
+2026-01-18,ORD1003,Jaipur,Fashion,Cotton Shirt,3,799,0.1
+2026-02-02,ORD1004,Mumbai,Electronics,Keyboard,1,1499,0.05
+2026-02-11,ORD1005,Delhi,Home,Storage Box,4,249,0.0
+2026-02-23,ORD1006,Jaipur,Beauty,Face Wash,2,299,0.0
+2026-03-03,ORD1007,Mumbai,Fashion,Sneakers,1,2199,0.15
+2026-03-12,ORD1008,Delhi,Electronics,USB Hub,2,749,0.05
+2026-03-28,ORD1009,Jaipur,Home,Water Bottle,3,399,0.0
+2026-04-06,ORD1010,Mumbai,Beauty,Skin Care Set,1,1299,0.1
+2026-04-16,ORD1011,Delhi,Fashion,Jeans,2,1599,0.1
+2026-04-25,ORD1012,Jaipur,Electronics,Headphones,1,2499,0.05
+2026-05-05,ORD1013,Mumbai,Home,Cushion Cover,5,199,0.0
+2026-05-17,ORD1014,Delhi,Beauty,Shampoo,2,349,0.0
+2026-05-26,ORD1015,Jaipur,Fashion,Backpack,1,1199,0.05
+2026-06-08,ORD1016,Mumbai,Electronics,Power Bank,2,1399,0.1
+2026-06-19,ORD1017,Delhi,Home,Wall Clock,1,699,0.0
+2026-06-27,ORD1018,Jaipur,Beauty,Moisturizer,3,449,0.05
