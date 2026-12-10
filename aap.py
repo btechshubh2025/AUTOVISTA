@@ -13,16 +13,16 @@ try:
 except Exception:
     THEME = "dark"
 DARK = THEME != "light"
-BG = "#0B1118" if DARK else "#F4F6F8"
-SURFACE = "#121B25" if DARK else "#FFFFFF"
-SURFACE2 = "#192633" if DARK else "#EAF0F4"
-TEXT = "#F4F7FA" if DARK else "#17212B"
-MUTED = "#A7B4C0" if DARK else "#596875"
-LINE = "#293847" if DARK else "#DCE3E9"
-ACCENT = "#C8F169" if DARK else "#527D12"
+BG = "#0A111B" if DARK else "#F1F5F9"
+SURFACE = "#142131" if DARK else "#FFFFFF"
+SURFACE2 = "#1B2B3D" if DARK else "#E7EEF5"
+TEXT = "#F8FAFC" if DARK else "#101C2C"
+MUTED = "#C0CCD8" if DARK else "#425466"
+LINE = "#34485C" if DARK else "#C9D5E1"
+ACCENT = "#C8F169" if DARK else "#477A12"
 ACCENT_SOFT = "rgba(200,241,105,.13)" if DARK else "rgba(82,125,18,.10)"
 PLOT = "plotly_dark" if DARK else "plotly_white"
-GRID = "#2A3948" if DARK else "#E5EAF0"
+GRID = "#35495D" if DARK else "#D7E0E9"
 PALETTE = ["#C8F169", "#6FA8C7", "#E2A65A", "#A99BE8", "#E17F91", "#66C2A5", "#8C9BA8"]
 
 st.markdown(f"""
@@ -194,6 +194,93 @@ footer{{visibility:hidden}}
   background:#C8F169!important;
   color:#111827!important;
   -webkit-text-fill-color:#111827!important;
+}}
+
+/* Global high-contrast premium sales dashboard controls */
+.stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"] {{
+  background:var(--av-bg)!important;
+  color:var(--av-text)!important;
+}}
+[data-testid="stSidebar"] {{
+  background:{'#111D2B' if DARK else '#E8EEF4'}!important;
+  border-right:1px solid {LINE}!important;
+}}
+[data-testid="stSidebar"] * {{
+  color:{TEXT}!important;
+}}
+[data-testid="stSidebar"] [data-testid="stWidgetLabel"] *,
+[data-testid="stSidebar"] label,
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p {{
+  color:{TEXT}!important;
+  font-weight:600!important;
+}}
+[data-testid="stSidebar"] input,
+[data-testid="stSidebar"] textarea,
+[data-testid="stSidebar"] [data-baseweb="select"] > div,
+[data-testid="stSidebar"] [data-baseweb="input"] > div {{
+  background:{'#1B2B3D' if DARK else '#FFFFFF'}!important;
+  color:{'#F8FAFC' if DARK else '#101C2C'}!important;
+  -webkit-text-fill-color:{'#F8FAFC' if DARK else '#101C2C'}!important;
+  border:1px solid {LINE}!important;
+}}
+[data-testid="stSidebar"] [data-baseweb="select"] span,
+[data-testid="stSidebar"] [data-baseweb="select"] input {{
+  color:{'#F8FAFC' if DARK else '#101C2C'}!important;
+  -webkit-text-fill-color:{'#F8FAFC' if DARK else '#101C2C'}!important;
+}}
+[data-testid="stSidebar"] [data-testid="stExpander"] {{
+  background:{SURFACE}!important;
+  border:1px solid {LINE}!important;
+  border-radius:12px!important;
+}}
+[data-testid="stSidebar"] [data-testid="stExpander"] summary {{
+  color:{TEXT}!important;
+  font-weight:700!important;
+}}
+[data-testid="stSidebar"] [data-testid="stFormSubmitButton"] button {{
+  background:{ACCENT}!important;
+  color:#14200A!important;
+  -webkit-text-fill-color:#14200A!important;
+  border:1px solid {ACCENT}!important;
+  font-weight:800!important;
+  border-radius:10px!important;
+  min-height:46px!important;
+  box-shadow:0 5px 16px rgba(0,0,0,.16)!important;
+}}
+[data-testid="stSidebar"] [data-testid="stFormSubmitButton"] button * {{
+  color:#14200A!important;
+  -webkit-text-fill-color:#14200A!important;
+}}
+[data-testid="stDataFrame"], [data-testid="stTable"] {{
+  border:1px solid {LINE}!important;
+  border-radius:12px!important;
+  overflow:hidden!important;
+}}
+[data-testid="stDownloadButton"] button,
+[data-testid="stButton"] button {{
+  border:1px solid {LINE}!important;
+  border-radius:10px!important;
+  font-weight:700!important;
+}}
+[data-testid="stMarkdownContainer"] p,
+[data-testid="stCaptionContainer"] *,
+[data-testid="stMetricLabel"] *,
+[data-testid="stMetricValue"] {{
+  color:{TEXT if DARK else '#101C2C'}!important;
+}}
+[data-testid="stCaptionContainer"] * {{
+  color:{MUTED}!important;
+}}
+[data-testid="stAlert"] * {{
+  color:{TEXT}!important;
+}}
+.av-hero {{
+  background:linear-gradient(125deg,{SURFACE2} 0%,{SURFACE} 65%,{'#263B50' if DARK else '#DCE8F2'} 100%)!important;
+  border:1px solid {LINE}!important;
+  box-shadow:0 12px 32px rgba(15,30,45,.10)!important;
+}}
+.av-kpi,.av-panel {{
+  box-shadow:0 8px 26px rgba(10,25,40,{'0.22' if DARK else '0.07'})!important;
 }}
 </style>
 """, unsafe_allow_html=True)
