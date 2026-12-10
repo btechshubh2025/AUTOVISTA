@@ -1,5 +1,6 @@
 from pathlib import Path
 import pandas as pd
+from io import BytesIO
 import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
@@ -85,11 +86,16 @@ footer{{visibility:hidden}}
 </style>
 """, unsafe_allow_html=True)
 
+@st.cache_data(show_spinner=False)
 def load_data():
     for path in [Path("data/automotive_sales.csv"), Path("automotive_sales.csv")]:
         if path.exists():
             return pd.read_csv(path), path.as_posix()
     return None, None
+
+@st.cache_data(show_spinner=False)
+def read_uploaded_csv(file_bytes):
+    return pd.read_csv(BytesIO(file_bytes))
 
 def money(value):
     return f"₹{value/100000:,.2f} L"
@@ -113,35 +119,8 @@ def chart_layout(fig, height=350, showlegend=None):
     return fig
 
 def show_table(data, height=390):
-    """Render a compact table using the active dashboard palette."""
-    styled = (
-        data.style
-        .set_properties(**{
-            "background-color": SURFACE,
-            "color": TEXT,
-            "border-color": LINE,
-            "font-size": "12px",
-            "padding": "9px 12px",
-        })
-        .set_table_styles([
-            {"selector": "th", "props": [
-                ("background-color", SURFACE2),
-                ("color", TEXT),
-                ("font-weight", "700"),
-                ("border-color", LINE),
-                ("padding", "10px 12px"),
-                ("text-align", "left"),
-            ]},
-            {"selector": "td", "props": [
-                ("border-color", LINE),
-                ("color", TEXT),
-            ]},
-            {"selector": "tr:hover td", "props": [
-                ("background-color", ACCENT_SOFT),
-            ]},
-        ])
-    )
-    st.dataframe(styled, use_container_width=True, hide_index=True, height=height)
+    """Use Streamlit's native, virtualized grid for faster large-table rendering."""
+    st.dataframe(data, use_container_width=True, hide_index=True, height=height)
 
 # Sidebar: data source and filters only. All report sections are on one scrollable page.
 default_df, default_source = load_data()
@@ -151,7 +130,7 @@ with st.sidebar:
     uploaded = st.file_uploader("Import vehicle sales CSV", type=["csv"])
     if uploaded:
         try:
-            raw, source = pd.read_csv(uploaded), uploaded.name
+            raw, source = read_uploaded_csv(uploaded.getvalue()), uploaded.name
         except Exception as exc:
             st.error(f"Could not read CSV: {exc}")
             st.stop()
@@ -172,40 +151,72 @@ if missing:
     st.error("Dataset is missing required columns: " + ", ".join(sorted(missing)))
     st.stop()
 
-df = raw.copy()
-df["order_date"] = pd.to_datetime(df["order_date"], errors="coerce")
-for col in ["quantity","unit_price","discount_rate","model_year","engine_cc","horsepower","mileage_kmpl","seating_capacity"]:
-    df[col] = pd.to_numeric(df[col], errors="coerce").fillna(0)
-df["gross_sales"] = df["quantity"] * df["unit_price"]
-df["net_sales"] = df["gross_sales"] * (1 - df["discount_rate"].clip(0,1))
-df["month"] = df["order_date"].dt.to_period("M").astype(str)
+@st.cache_data(show_spinner=False)
+def prepare_dataset(raw_frame):
+    data = raw_frame.copy()
+    data.columns = [str(c).strip() for c in data.columns]
+    data["order_date"] = pd.to_datetime(data["order_date"], errors="coerce")
+    for col in ["quantity","unit_price","discount_rate","model_year","engine_cc","horsepower","mileage_kmpl","seating_capacity"]:
+        data[col] = pd.to_numeric(data[col], errors="coerce").fillna(0)
+    data["gross_sales"] = data["quantity"] * data["unit_price"]
+    data["net_sales"] = data["gross_sales"] * (1 - data["discount_rate"].clip(0,1))
+    data["month"] = data["order_date"].dt.to_period("M").astype(str)
+    return data
 
+df = prepare_dataset(raw)
 with st.sidebar:
-    st.markdown('<div class="av-kicker" style="color:#A8B7C5;margin:20px 0 9px">FILTERS</div>', unsafe_allow_html=True)
+    st.markdown('<div class="av-kicker" style="color:#A8B7C5;margin:20px 0 9px">REPORT FILTERS</div>', unsafe_allow_html=True)
     dates = df["order_date"].dropna()
+    brands = sorted(df.brand.dropna().astype(str).unique())
+    bodies = sorted(df.category.dropna().astype(str).unique())
+    cities = sorted(df.city.dropna().astype(str).unique())
+    fuels = sorted(df.fuel_type.dropna().astype(str).unique())
+    transmissions = sorted(df.transmission.dropna().astype(str).unique())
+    segments = sorted(df.segment.dropna().astype(str).unique())
+    variants = sorted(df.variant.dropna().astype(str).unique())
+    colors = sorted(df.exterior_color.dropna().astype(str).unique())
+    years = sorted(df.model_year.dropna().astype(int).unique().tolist())
     if not dates.empty:
-        date_range = st.date_input("Sales period", value=(dates.min().date(), dates.max().date()), min_value=dates.min().date(), max_value=dates.max().date())
+        date_default = (dates.min().date(), dates.max().date())
     else:
-        date_range = None
-    brands = sorted(df.brand.dropna().unique())
-    bodies = sorted(df.category.dropna().unique())
-    cities = sorted(df.city.dropna().unique())
-    fuels = sorted(df.fuel_type.dropna().unique())
-    fbrands = st.multiselect("Manufacturer", brands, default=brands)
-    fbodies = st.multiselect("Body style", bodies, default=bodies)
-    fcities = st.multiselect("City", cities, default=cities)
-    ffuels = st.multiselect("Powertrain", fuels, default=fuels)
-    st.markdown(f'<div style="font-size:.7rem;color:#A8B7C5;margin-top:18px">{len(df):,} source records · {source}</div>', unsafe_allow_html=True)
+        date_default = None
+    with st.form("autovista_filters"):
+        st.caption("Apply multiple dimensions together to reduce unnecessary reruns.")
+        date_range = st.date_input("Sales period", value=date_default, min_value=dates.min().date() if not dates.empty else None, max_value=dates.max().date() if not dates.empty else None)
+        fbrands = st.multiselect("Manufacturer", brands, default=brands)
+        fbodies = st.multiselect("Body style", bodies, default=bodies)
+        fcities = st.multiselect("City", cities, default=cities)
+        ffuels = st.multiselect("Powertrain / fuel", fuels, default=fuels)
+        ftransmissions = st.multiselect("Transmission", transmissions, default=transmissions)
+        fsegments = st.multiselect("Customer segment", segments, default=segments)
+        fvariants = st.multiselect("Variant", variants, default=variants)
+        fcolors = st.multiselect("Exterior colour", colors, default=colors)
+        fyears = st.multiselect("Model year", years, default=years)
+        price_min, price_max = float(df.unit_price.min()), float(df.unit_price.max())
+        price_range = st.slider("Listed price (₹)", min_value=price_min, max_value=price_max, value=(price_min, price_max), step=max(1.0, (price_max-price_min)/100)) if price_min < price_max else (price_min, price_max)
+        engine_min, engine_max = float(df.engine_cc.min()), float(df.engine_cc.max())
+        engine_range = st.slider("Engine displacement (cc)", min_value=engine_min, max_value=engine_max, value=(engine_min, engine_max), step=max(1.0, (engine_max-engine_min)/100)) if engine_min < engine_max else (engine_min, engine_max)
+        mileage_min, mileage_max = float(df.mileage_kmpl.min()), float(df.mileage_kmpl.max())
+        mileage_range = st.slider("Mileage (km/l)", min_value=mileage_min, max_value=mileage_max, value=(mileage_min, mileage_max), step=max(.1, (mileage_max-mileage_min)/100)) if mileage_min < mileage_max else (mileage_min, mileage_max)
+        query = st.text_input("Search order / model", placeholder="e.g. CAR00012, Nexon, Honda")
+        apply_filters = st.form_submit_button("Apply all filters", use_container_width=True)
+    st.markdown(f'<div style="font-size:.7rem;color:#A8B7C5;margin-top:12px">{len(df):,} source records · {source}</div>', unsafe_allow_html=True)
 
 filtered = df.copy()
 if isinstance(date_range, tuple) and len(date_range) == 2:
     filtered = filtered[filtered.order_date.dt.date.between(date_range[0], date_range[1])]
 filtered = filtered[
-    filtered.brand.isin(fbrands) &
-    filtered.category.isin(fbodies) &
-    filtered.city.isin(fcities) &
-    filtered.fuel_type.isin(ffuels)
+    filtered.brand.isin(fbrands) & filtered.category.isin(fbodies) &
+    filtered.city.isin(fcities) & filtered.fuel_type.isin(ffuels) &
+    filtered.transmission.isin(ftransmissions) & filtered.segment.isin(fsegments) &
+    filtered.variant.isin(fvariants) & filtered.exterior_color.isin(fcolors) &
+    filtered.model_year.isin(fyears) & filtered.unit_price.between(price_range[0], price_range[1]) &
+    filtered.engine_cc.between(engine_range[0], engine_range[1]) &
+    filtered.mileage_kmpl.between(mileage_range[0], mileage_range[1])
 ]
+if query.strip():
+    term = query.strip().lower()
+    filtered = filtered[filtered.order_id.astype(str).str.lower().str.contains(term, na=False) | filtered.product.astype(str).str.lower().str.contains(term, na=False) | filtered.brand.astype(str).str.lower().str.contains(term, na=False)]
 if filtered.empty:
     st.warning("No records match the selected filters. Adjust the filters in the sidebar.")
     st.stop()
