@@ -159,42 +159,42 @@ footer{{visibility:hidden}}
 [data-testid="stSidebar"] [data-testid="stDateInput"] [data-baseweb="input"],
 [data-testid="stSidebar"] [data-testid="stDateInput"] [data-baseweb="input"] > div,
 [data-testid="stSidebar"] [data-testid="stDateInput"] [data-baseweb="input"] > div *,
-[data-testid="stSidebar"] [data-testid="stDateInput"] [contenteditable="true"] {
+[data-testid="stSidebar"] [data-testid="stDateInput"] [contenteditable="true"] {{
   background-color:#FFFFFF!important;
   color:#111827!important;
   -webkit-text-fill-color:#111827!important;
   caret-color:#111827!important;
   opacity:1!important;
   text-shadow:none!important;
-}
-[data-testid="stSidebar"] [data-testid="stDateInput"] [data-baseweb="input"] {
+}}
+[data-testid="stSidebar"] [data-testid="stDateInput"] [data-baseweb="input"] {{
   border:1px solid #AEBBC6!important;
   border-radius:10px!important;
-}
+}}
 [data-testid="stSidebar"] [data-testid="stDateInput"] button,
 [data-testid="stSidebar"] [data-testid="stDateInput"] button *,
-[data-testid="stSidebar"] [data-testid="stDateInput"] svg {
+[data-testid="stSidebar"] [data-testid="stDateInput"] svg {{
   background-color:#FFFFFF!important;
   color:#111827!important;
   fill:#111827!important;
   stroke:#111827!important;
   -webkit-text-fill-color:#111827!important;
   opacity:1!important;
-}
+}}
 [data-baseweb="popover"] [data-baseweb="calendar"],
-[data-baseweb="popover"] [data-baseweb="calendar"] * {
+[data-baseweb="popover"] [data-baseweb="calendar"] * {{
   color:#111827!important;
   -webkit-text-fill-color:#111827!important;
-}
-[data-baseweb="popover"] [data-baseweb="calendar"] {
+}}
+[data-baseweb="popover"] [data-baseweb="calendar"] {{
   background:#FFFFFF!important;
-}
+}}
 [data-baseweb="popover"] [data-baseweb="calendar"] [aria-selected="true"],
-[data-baseweb="popover"] [data-baseweb="calendar"] [aria-selected="true"] * {
+[data-baseweb="popover"] [data-baseweb="calendar"] [aria-selected="true"] * {{
   background:#C8F169!important;
   color:#111827!important;
   -webkit-text-fill-color:#111827!important;
-}
+}}
 </style>
 """, unsafe_allow_html=True)
 
