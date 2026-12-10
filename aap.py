@@ -164,7 +164,8 @@ def prepare_dataset(raw_frame):
     return data
 
 df = prepare_dataset(raw)
-with st.sidebar:
+st.markdown('<div class="av-section">Explore the data</div><div class="av-section-note">Choose filters below, then apply them to refresh every chart and table.</div>', unsafe_allow_html=True)
+with st.expander("🔎  FILTERS & SEARCH  ·  Open to refine the dashboard", expanded=True):
     st.markdown('<div class="av-kicker" style="color:#A8B7C5;margin:20px 0 9px">REPORT FILTERS</div>', unsafe_allow_html=True)
     dates = df["order_date"].dropna()
     brands = sorted(df.brand.dropna().astype(str).unique())
@@ -208,6 +209,7 @@ with st.sidebar:
         fseats = st.multiselect("Seating capacity", seats, default=seats)
         query = st.text_input("Search order / model / brand / city", placeholder="e.g. CAR00012, Nexon, Honda, Jaipur")
         apply_filters = st.form_submit_button("Apply all filters", use_container_width=True)
+    
     st.markdown(f'<div style="font-size:.7rem;color:#A8B7C5;margin-top:12px">{len(df):,} source records · {source}</div>', unsafe_allow_html=True)
 
 # Apply only dimensions that the user has narrowed. Empty selections mean "all",
