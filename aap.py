@@ -84,6 +84,34 @@ p,.stCaption{{color:var(--av-muted)}}
 
 [data-testid="stSidebar"] [data-testid="stFileUploader"] section{{background:{'#172431' if DARK else '#FFFFFF'}!important;border:1px dashed {'#526577' if DARK else '#B8C5D0'}!important;border-radius:12px}}
 [data-testid="stSidebar"] [data-testid="stFileUploader"] button{{background:{ACCENT}!important;color:{'#10150B' if DARK else '#FFFFFF'}!important;border:0!important}}
+/* Date range: force legible text in the input and calendar in both app themes */
+[data-testid="stSidebar"] [data-testid="stDateInput"],
+[data-testid="stSidebar"] [data-testid="stDateInput"] *,
+[data-testid="stSidebar"] [data-testid="stDateInput"] input,
+[data-testid="stSidebar"] [data-testid="stDateInput"] input *{{
+  color:#17212B!important;
+  -webkit-text-fill-color:#17212B!important;
+  caret-color:#17212B!important;
+  opacity:1!important;
+}}
+[data-testid="stSidebar"] [data-testid="stDateInput"] [data-baseweb="input"],
+[data-testid="stSidebar"] [data-testid="stDateInput"] [data-baseweb="input"] > div{{
+  background:#FFFFFF!important;
+  border-color:#AEBBC6!important;
+}}
+[data-testid="stSidebar"] [data-testid="stDateInput"] [aria-selected="true"],
+[data-testid="stSidebar"] [data-testid="stDateInput"] [aria-selected="true"] *{{
+  background:#C8F169!important;
+  color:#17212B!important;
+  -webkit-text-fill-color:#17212B!important;
+}}
+[data-baseweb="popover"] [data-baseweb="calendar"],
+[data-baseweb="popover"] [data-baseweb="calendar"] *{{
+  color:#17212B!important;
+  -webkit-text-fill-color:#17212B!important;
+}}
+[data-baseweb="popover"] [data-baseweb="calendar"]{{background:#FFFFFF!important}}
+
 [data-baseweb="popover"],[data-baseweb="calendar"]{{background:#fff!important;color:#17212B!important}}
 [data-baseweb="calendar"] *{{color:#17212B!important}}
 [data-baseweb="calendar"] [aria-selected="true"],[data-baseweb="calendar"] [aria-selected="true"] *{{background:#527D12!important;color:#fff!important}}
@@ -223,7 +251,7 @@ with st.sidebar:
         date_default = None
     with st.form("autovista_filters"):
         st.caption("Apply multiple dimensions together to reduce unnecessary reruns.")
-        date_range = st.date_input("Sales period", value=date_default, min_value=dates.min().date() if not dates.empty else None, max_value=dates.max().date() if not dates.empty else None)
+        date_range = st.date_input("Sales period", value=date_default, min_value=dates.min().date() if not dates.empty else None, max_value=dates.max().date() if not dates.empty else None, format="DD/MM/YYYY")
         fbrands = st.multiselect("Manufacturer", brands, default=brands)
         fbodies = st.multiselect("Body style", bodies, default=bodies)
         fcities = st.multiselect("City", cities, default=cities)
