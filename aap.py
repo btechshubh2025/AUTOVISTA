@@ -13,17 +13,17 @@ try:
 except Exception:
     THEME = "dark"
 DARK = THEME != "light"
-BG = "#0A111B" if DARK else "#F1F5F9"
-SURFACE = "#142131" if DARK else "#FFFFFF"
-SURFACE2 = "#1B2B3D" if DARK else "#E7EEF5"
-TEXT = "#F8FAFC" if DARK else "#101C2C"
-MUTED = "#C0CCD8" if DARK else "#425466"
-LINE = "#34485C" if DARK else "#C9D5E1"
-ACCENT = "#C8F169" if DARK else "#477A12"
-ACCENT_SOFT = "rgba(200,241,105,.13)" if DARK else "rgba(82,125,18,.10)"
+BG = "#07090D" if DARK else "#F7F4EE"
+SURFACE = "#11151C" if DARK else "#FFFFFF"
+SURFACE2 = "#181D27" if DARK else "#F0EBE0"
+TEXT = "#F5F1E8" if DARK else "#14110C"
+MUTED = "#B4AFA0" if DARK else "#5C5648"
+LINE = "#2A2F3A" if DARK else "#DDD5C4"
+ACCENT = "#D4AF6A" if DARK else "#8A6A22"
+ACCENT_SOFT = "rgba(212,175,106,.12)" if DARK else "rgba(138,106,34,.10)"
 PLOT = "plotly_dark" if DARK else "plotly_white"
-GRID = "#35495D" if DARK else "#D7E0E9"
-PALETTE = ["#C8F169", "#6FA8C7", "#E2A65A", "#A99BE8", "#E17F91", "#66C2A5", "#8C9BA8"]
+GRID = "#232935" if DARK else "#E6E0D2"
+PALETTE = ["#D4AF6A", "#7FA6C9", "#C9855A", "#A79BD8", "#C97C8A", "#6FB7A0", "#8B93A1"]
 
 st.markdown(f"""
 <style>
@@ -36,7 +36,7 @@ html,body,[class*="css"]{{font-family:'DM Sans',sans-serif}}
 h1,h2,h3,h4,p,label,span,small,div{{}}
 h1,h2,h3{{color:var(--av-text)!important;font-family:'Space Grotesk',sans-serif}}
 p,.stCaption{{color:var(--av-muted)}}
-[data-testid="stSidebar"]{{background:{'#111B26' if DARK else '#FFFFFF'}!important;border-right:1px solid {LINE};box-shadow:{'5px 0 24px rgba(0,0,0,.12)' if DARK else '3px 0 18px rgba(20,35,50,.05)'}}}
+[data-testid="stSidebar"]{{background:{'#0C0F15' if DARK else '#FFFFFF'}!important;border-right:1px solid {LINE};box-shadow:{'5px 0 24px rgba(0,0,0,.12)' if DARK else '3px 0 18px rgba(20,35,50,.05)'}}}
 [data-testid="stSidebar"] *{{color:{TEXT}}}
 [data-testid="stSidebar"] label,[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p{{color:{TEXT}!important}}
 [data-testid="stSidebar"] [data-testid="stCaptionContainer"] *{{color:{MUTED}!important}}
@@ -48,7 +48,7 @@ p,.stCaption{{color:var(--av-muted)}}
   -webkit-text-fill-color:#17212B!important;
   caret-color:#17212B!important;
   opacity:1!important;
-  border:1px solid {'#526577' if DARK else '#CBD5DF'}!important;
+  border:1px solid {'#4A5160' if DARK else '#CBD5DF'}!important;
   border-radius:10px!important;
 }}
 [data-testid="stSidebar"] [data-testid="stDateInput"] input::placeholder{{
@@ -77,13 +77,13 @@ p,.stCaption{{color:var(--av-muted)}}
 }}
 [data-testid="stSidebar"] [data-testid="stFormSubmitButton"] button,
 [data-testid="stSidebar"] [data-testid="stForm"] button[kind="primaryFormSubmit"],
-[data-testid="stSidebar"] button[kind="primaryFormSubmit"]{{background:{ACCENT}!important;color:{'#11170B' if DARK else '#FFFFFF'}!important;-webkit-text-fill-color:{'#11170B' if DARK else '#FFFFFF'}!important;border:1px solid {ACCENT}!important;border-radius:10px!important;font-weight:800!important;min-height:44px!important;opacity:1!important;visibility:visible!important;box-shadow:0 4px 14px rgba(0,0,0,.14)!important}}
+[data-testid="stSidebar"] button[kind="primaryFormSubmit"]{{background:{ACCENT}!important;color:{'#14100A' if DARK else '#FFFFFF'}!important;-webkit-text-fill-color:{'#14100A' if DARK else '#FFFFFF'}!important;border:1px solid {ACCENT}!important;border-radius:10px!important;font-weight:800!important;min-height:44px!important;opacity:1!important;visibility:visible!important;box-shadow:0 4px 14px rgba(0,0,0,.14)!important}}
 [data-testid="stSidebar"] [data-testid="stFormSubmitButton"] button *,
-[data-testid="stSidebar"] button[kind="primaryFormSubmit"] *{{color:{'#11170B' if DARK else '#FFFFFF'}!important;-webkit-text-fill-color:{'#11170B' if DARK else '#FFFFFF'}!important;visibility:visible!important;opacity:1!important}}
+[data-testid="stSidebar"] button[kind="primaryFormSubmit"] *{{color:{'#14100A' if DARK else '#FFFFFF'}!important;-webkit-text-fill-color:{'#14100A' if DARK else '#FFFFFF'}!important;visibility:visible!important;opacity:1!important}}
 [data-testid="stSidebar"] [data-testid="stForm"]{{overflow:visible!important}}
 
-[data-testid="stSidebar"] [data-testid="stFileUploader"] section{{background:{'#172431' if DARK else '#FFFFFF'}!important;border:1px dashed {'#526577' if DARK else '#B8C5D0'}!important;border-radius:12px}}
-[data-testid="stSidebar"] [data-testid="stFileUploader"] button{{background:{ACCENT}!important;color:{'#10150B' if DARK else '#FFFFFF'}!important;border:0!important}}
+[data-testid="stSidebar"] [data-testid="stFileUploader"] section{{background:{'#161B24' if DARK else '#FFFFFF'}!important;border:1px dashed {'#4A5160' if DARK else '#B8C5D0'}!important;border-radius:12px}}
+[data-testid="stSidebar"] [data-testid="stFileUploader"] button{{background:{ACCENT}!important;color:{'#14100A' if DARK else '#FFFFFF'}!important;border:0!important}}
 /* Date range: force legible text in the input and calendar in both app themes */
 [data-testid="stSidebar"] [data-testid="stDateInput"],
 [data-testid="stSidebar"] [data-testid="stDateInput"] *,
@@ -101,7 +101,7 @@ p,.stCaption{{color:var(--av-muted)}}
 }}
 [data-testid="stSidebar"] [data-testid="stDateInput"] [aria-selected="true"],
 [data-testid="stSidebar"] [data-testid="stDateInput"] [aria-selected="true"] *{{
-  background:#C8F169!important;
+  background:#D4AF6A!important;
   color:#17212B!important;
   -webkit-text-fill-color:#17212B!important;
 }}
@@ -114,11 +114,11 @@ p,.stCaption{{color:var(--av-muted)}}
 
 [data-baseweb="popover"],[data-baseweb="calendar"]{{background:#fff!important;color:#17212B!important}}
 [data-baseweb="calendar"] *{{color:#17212B!important}}
-[data-baseweb="calendar"] [aria-selected="true"],[data-baseweb="calendar"] [aria-selected="true"] *{{background:#527D12!important;color:#fff!important}}
+[data-baseweb="calendar"] [aria-selected="true"],[data-baseweb="calendar"] [aria-selected="true"] *{{background:#8A6A22!important;color:#fff!important}}
 [data-baseweb="menu"],[role="listbox"]{{background:#fff!important;color:#17212B!important}}
 [data-baseweb="menu"] *,[role="listbox"] *{{color:#17212B!important}}
-[data-baseweb="tag"]{{background:{ACCENT}!important;color:#10150B!important}}
-[data-baseweb="tag"] *{{color:#10150B!important}}
+[data-baseweb="tag"]{{background:{ACCENT}!important;color:#14100A!important}}
+[data-baseweb="tag"] *{{color:#14100A!important}}
 .av-brand{{display:flex;align-items:center;gap:12px;padding:7px 2px 25px}}
 .av-mark{{width:43px;height:43px;border-radius:14px;background:{ACCENT};color:#111!important;display:grid;place-items:center;font-size:25px;font-weight:800}}
 .av-brand-name{{font-family:'Space Grotesk';font-size:1.18rem;font-weight:700;letter-spacing:1.5px;color:{TEXT}}}
@@ -140,9 +140,9 @@ p,.stCaption{{color:var(--av-muted)}}
 .av-panel-title{{font-family:'Space Grotesk';font-size:.95rem;font-weight:700;color:var(--av-text);margin:3px 0}}
 .av-panel-note{{font-size:.72rem;color:var(--av-muted);margin-bottom:5px}}
 div[data-testid="stDataFrame"]{{border:1px solid var(--av-line);border-radius:12px;overflow:hidden}}
-.stButton button,.stDownloadButton button{{background:{ACCENT}!important;color:{'#11170B' if DARK else '#FFFFFF'}!important;border:1px solid {ACCENT}!important;border-radius:9px!important;font-weight:700!important}}
-.stButton button:hover,.stDownloadButton button:hover{{filter:brightness(.94);box-shadow:0 5px 18px rgba(82,125,18,.15)}}
-.stButton button *, .stDownloadButton button *{{color:{'#11170B' if DARK else '#FFFFFF'}!important;-webkit-text-fill-color:{'#11170B' if DARK else '#FFFFFF'}!important}}
+.stButton button,.stDownloadButton button{{background:{ACCENT}!important;color:{'#14100A' if DARK else '#FFFFFF'}!important;border:1px solid {ACCENT}!important;border-radius:9px!important;font-weight:700!important}}
+.stButton button:hover,.stDownloadButton button:hover{{filter:brightness(.94);box-shadow:0 5px 18px rgba(212,175,106,.28)}}
+.stButton button *, .stDownloadButton button *{{color:{'#14100A' if DARK else '#FFFFFF'}!important;-webkit-text-fill-color:{'#14100A' if DARK else '#FFFFFF'}!important}}
 [data-testid="stDataFrame"] [role="columnheader"]{{font-weight:700!important}}
 [data-testid="stDataFrame"] [role="gridcell"]{{font-size:12px!important}}
 hr{{border-color:var(--av-line)}}
@@ -191,7 +191,7 @@ footer{{visibility:hidden}}
 }}
 [data-baseweb="popover"] [data-baseweb="calendar"] [aria-selected="true"],
 [data-baseweb="popover"] [data-baseweb="calendar"] [aria-selected="true"] * {{
-  background:#C8F169!important;
+  background:#D4AF6A!important;
   color:#111827!important;
   -webkit-text-fill-color:#111827!important;
 }}
@@ -202,7 +202,7 @@ footer{{visibility:hidden}}
   color:var(--av-text)!important;
 }}
 [data-testid="stSidebar"] {{
-  background:{'#111D2B' if DARK else '#E8EEF4'}!important;
+  background:{'#0C0F15' if DARK else '#EFEAE0'}!important;
   border-right:1px solid {LINE}!important;
 }}
 [data-testid="stSidebar"] * {{
@@ -218,15 +218,15 @@ footer{{visibility:hidden}}
 [data-testid="stSidebar"] textarea,
 [data-testid="stSidebar"] [data-baseweb="select"] > div,
 [data-testid="stSidebar"] [data-baseweb="input"] > div {{
-  background:{'#1B2B3D' if DARK else '#FFFFFF'}!important;
-  color:{'#F8FAFC' if DARK else '#101C2C'}!important;
-  -webkit-text-fill-color:{'#F8FAFC' if DARK else '#101C2C'}!important;
+  background:{'#181D27' if DARK else '#FFFFFF'}!important;
+  color:{'#F8FAFC' if DARK else '#14110C'}!important;
+  -webkit-text-fill-color:{'#F8FAFC' if DARK else '#14110C'}!important;
   border:1px solid {LINE}!important;
 }}
 [data-testid="stSidebar"] [data-baseweb="select"] span,
 [data-testid="stSidebar"] [data-baseweb="select"] input {{
-  color:{'#F8FAFC' if DARK else '#101C2C'}!important;
-  -webkit-text-fill-color:{'#F8FAFC' if DARK else '#101C2C'}!important;
+  color:{'#F8FAFC' if DARK else '#14110C'}!important;
+  -webkit-text-fill-color:{'#F8FAFC' if DARK else '#14110C'}!important;
 }}
 [data-testid="stSidebar"] [data-testid="stExpander"] {{
   background:{SURFACE}!important;
@@ -239,8 +239,8 @@ footer{{visibility:hidden}}
 }}
 [data-testid="stSidebar"] [data-testid="stFormSubmitButton"] button {{
   background:{ACCENT}!important;
-  color:#14200A!important;
-  -webkit-text-fill-color:#14200A!important;
+  color:#14100A!important;
+  -webkit-text-fill-color:#14100A!important;
   border:1px solid {ACCENT}!important;
   font-weight:800!important;
   border-radius:10px!important;
@@ -248,8 +248,8 @@ footer{{visibility:hidden}}
   box-shadow:0 5px 16px rgba(0,0,0,.16)!important;
 }}
 [data-testid="stSidebar"] [data-testid="stFormSubmitButton"] button * {{
-  color:#14200A!important;
-  -webkit-text-fill-color:#14200A!important;
+  color:#14100A!important;
+  -webkit-text-fill-color:#14100A!important;
 }}
 [data-testid="stDataFrame"], [data-testid="stTable"] {{
   border:1px solid {LINE}!important;
@@ -266,7 +266,7 @@ footer{{visibility:hidden}}
 [data-testid="stCaptionContainer"] *,
 [data-testid="stMetricLabel"] *,
 [data-testid="stMetricValue"] {{
-  color:{TEXT if DARK else '#101C2C'}!important;
+  color:{TEXT if DARK else '#14110C'}!important;
 }}
 [data-testid="stCaptionContainer"] * {{
   color:{MUTED}!important;
@@ -275,70 +275,70 @@ footer{{visibility:hidden}}
   color:{TEXT}!important;
 }}
 .av-hero {{
-  background:linear-gradient(125deg,{SURFACE2} 0%,{SURFACE} 65%,{'#263B50' if DARK else '#DCE8F2'} 100%)!important;
+  background:linear-gradient(125deg,{SURFACE2} 0%,{SURFACE} 65%,{'#2A2418' if DARK else '#EADFC6'} 100%)!important;
   border:1px solid {LINE}!important;
-  box-shadow:0 12px 32px rgba(15,30,45,.10)!important;
+  box-shadow:0 12px 32px rgba(0,0,0,.18)!important;
 }}
 .av-kpi,.av-panel {{
-  box-shadow:0 8px 26px rgba(10,25,40,{'0.22' if DARK else '0.07'})!important;
+  box-shadow:0 8px 26px rgba(0,0,0,{'0.22' if DARK else '0.07'})!important;
 }}
 
 /* Premium multiselect styling: remove default red chips and dark input slivers */
 [data-testid="stSidebar"] [data-baseweb="select"] > div {{
-  background:{'#172638' if DARK else '#FFFFFF'}!important;
-  border:1px solid {('#40556A' if DARK else '#C7D3DE')}!important;
+  background:{'#161B24' if DARK else '#FFFFFF'}!important;
+  border:1px solid {('#3A4150' if DARK else '#C7D3DE')}!important;
   border-radius:11px!important;
   min-height:46px!important;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.035)!important;
 }}
 [data-testid="stSidebar"] [data-baseweb="select"] [data-baseweb="tag"] {{
-  background:{'#C8F169' if DARK else '#E4F1D5'}!important;
-  border:1px solid {('#C8F169' if DARK else '#B7D49A')}!important;
+  background:{'#D4AF6A' if DARK else '#F3E7C8'}!important;
+  border:1px solid {('#D4AF6A' if DARK else '#D9C28A')}!important;
   border-radius:8px!important;
   margin:3px 4px 3px 0!important;
   box-shadow:none!important;
 }}
 [data-testid="stSidebar"] [data-baseweb="select"] [data-baseweb="tag"] *,
 [data-testid="stSidebar"] [data-baseweb="select"] [data-baseweb="tag"] span {{
-  color:{'#17212B' if DARK else '#29451A'}!important;
-  -webkit-text-fill-color:{'#17212B' if DARK else '#29451A'}!important;
+  color:{'#17212B' if DARK else '#5A430F'}!important;
+  -webkit-text-fill-color:{'#17212B' if DARK else '#5A430F'}!important;
   font-weight:650!important;
   opacity:1!important;
 }}
 [data-testid="stSidebar"] [data-baseweb="select"] [data-baseweb="tag"] svg {{
-  color:{'#34452A' if DARK else '#42652B'}!important;
-  fill:{'#34452A' if DARK else '#42652B'}!important;
-  stroke:{'#34452A' if DARK else '#42652B'}!important;
+  color:{'#4A3A12' if DARK else '#6B5116'}!important;
+  fill:{'#4A3A12' if DARK else '#6B5116'}!important;
+  stroke:{'#4A3A12' if DARK else '#6B5116'}!important;
 }}
 [data-testid="stSidebar"] [data-baseweb="select"] input {{
   background:transparent!important;
-  color:{'#F8FAFC' if DARK else '#101C2C'}!important;
-  -webkit-text-fill-color:{'#F8FAFC' if DARK else '#101C2C'}!important;
+  color:{'#F8FAFC' if DARK else '#14110C'}!important;
+  -webkit-text-fill-color:{'#F8FAFC' if DARK else '#14110C'}!important;
   box-shadow:none!important;
   min-width:24px!important;
 }}
 [data-testid="stSidebar"] [data-baseweb="select"] [role="combobox"] {{
   background:transparent!important;
-  color:{'#F8FAFC' if DARK else '#101C2C'}!important;
+  color:{'#F8FAFC' if DARK else '#14110C'}!important;
 }}
 [data-testid="stSidebar"] [data-baseweb="select"] svg {{
-  color:{'#D7E2EC' if DARK else '#425466'}!important;
-  fill:{'#D7E2EC' if DARK else '#425466'}!important;
+  color:{'#D8D2C2' if DARK else '#5C5648'}!important;
+  fill:{'#D8D2C2' if DARK else '#5C5648'}!important;
 }}
 [data-testid="stSidebar"] [data-baseweb="select"] [aria-label*="Clear"],
 [data-testid="stSidebar"] [data-baseweb="select"] [aria-label*="clear"] {{
-  color:{'#D7E2EC' if DARK else '#425466'}!important;
+  color:{'#D8D2C2' if DARK else '#5C5648'}!important;
 }}
 [data-baseweb="popover"] [role="listbox"],
 [data-baseweb="popover"] [role="option"] {{
-  background:{'#172638' if DARK else '#FFFFFF'}!important;
-  color:{'#F8FAFC' if DARK else '#101C2C'}!important;
+  background:{'#161B24' if DARK else '#FFFFFF'}!important;
+  color:{'#F8FAFC' if DARK else '#14110C'}!important;
 }}
 [data-baseweb="popover"] [role="option"]:hover {{
-  background:{'#294158' if DARK else '#EDF4E7'}!important;
+  background:{'#252B38' if DARK else '#F6EFDD'}!important;
 }}
 [data-baseweb="popover"] [role="option"] * {{
-  color:{'#F8FAFC' if DARK else '#101C2C'}!important;
+  color:{'#F8FAFC' if DARK else '#14110C'}!important;
 }}
 
 /* Final unified multiselect surface: prevent white outer + dark inner blocks */
@@ -346,8 +346,8 @@ footer{{visibility:hidden}}
   background:transparent!important;
 }}
 [data-testid="stSidebar"] [data-baseweb="select"] > div {{
-  background:{'#172638' if DARK else '#FFFFFF'}!important;
-  border:1px solid {('#52677B' if DARK else '#C7D3DE')}!important;
+  background:{'#161B24' if DARK else '#FFFFFF'}!important;
+  border:1px solid {('#4A5160' if DARK else '#C7D3DE')}!important;
   border-radius:11px!important;
   min-height:46px!important;
   box-shadow:none!important;
@@ -362,21 +362,21 @@ footer{{visibility:hidden}}
 }}
 [data-testid="stSidebar"] [data-baseweb="select"] input {{
   background:transparent!important;
-  color:{'#F8FAFC' if DARK else '#101C2C'}!important;
-  -webkit-text-fill-color:{'#F8FAFC' if DARK else '#101C2C'}!important;
+  color:{'#F8FAFC' if DARK else '#14110C'}!important;
+  -webkit-text-fill-color:{'#F8FAFC' if DARK else '#14110C'}!important;
 }}
 [data-testid="stSidebar"] [data-baseweb="select"] [data-baseweb="tag"] {{
-  background:{'#C8F169' if DARK else '#E4F1D5'}!important;
-  border:1px solid {('#C8F169' if DARK else '#B7D49A')}!important;
+  background:{'#D4AF6A' if DARK else '#F3E7C8'}!important;
+  border:1px solid {('#D4AF6A' if DARK else '#D9C28A')}!important;
 }}
 [data-testid="stSidebar"] [data-baseweb="select"] [data-baseweb="tag"] *,
 [data-testid="stSidebar"] [data-baseweb="select"] [data-baseweb="tag"] span {{
-  color:{'#17212B' if DARK else '#29451A'}!important;
-  -webkit-text-fill-color:{'#17212B' if DARK else '#29451A'}!important;
+  color:{'#17212B' if DARK else '#5A430F'}!important;
+  -webkit-text-fill-color:{'#17212B' if DARK else '#5A430F'}!important;
 }}
 [data-testid="stSidebar"] [data-baseweb="select"] svg {{
-  color:{'#D7E2EC' if DARK else '#425466'}!important;
-  fill:{'#D7E2EC' if DARK else '#425466'}!important;
+  color:{'#D8D2C2' if DARK else '#5C5648'}!important;
+  fill:{'#D8D2C2' if DARK else '#5C5648'}!important;
 }}
 
 /* HARD OVERRIDE: no dark/black inner rectangles inside sidebar filters */
@@ -384,9 +384,9 @@ footer{{visibility:hidden}}
   background:transparent!important;
 }}
 [data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="select"] > div {{
-  background-color:{'#172638' if DARK else '#FFFFFF'}!important;
+  background-color:{'#161B24' if DARK else '#FFFFFF'}!important;
   background-image:none!important;
-  border:1px solid {('#52677B' if DARK else '#C7D3DE')}!important;
+  border:1px solid {('#4A5160' if DARK else '#C7D3DE')}!important;
   border-radius:11px!important;
   box-shadow:none!important;
 }}
@@ -399,23 +399,51 @@ footer{{visibility:hidden}}
 [data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="select"] [role="combobox"],
 [data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="select"] [data-baseweb="input"] {{
   background:transparent!important;
-  color:{'#F8FAFC' if DARK else '#101C2C'}!important;
-  -webkit-text-fill-color:{'#F8FAFC' if DARK else '#101C2C'}!important;
+  color:{'#F8FAFC' if DARK else '#14110C'}!important;
+  -webkit-text-fill-color:{'#F8FAFC' if DARK else '#14110C'}!important;
   border:0!important;
   outline:0!important;
 }}
 [data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="tag"],
 [data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="tag"] * {{
-  background:{'#C8F169' if DARK else '#E4F1D5'}!important;
-  color:{'#17212B' if DARK else '#29451A'}!important;
-  -webkit-text-fill-color:{'#17212B' if DARK else '#29451A'}!important;
+  background:{'#D4AF6A' if DARK else '#F3E7C8'}!important;
+  color:{'#17212B' if DARK else '#5A430F'}!important;
+  -webkit-text-fill-color:{'#17212B' if DARK else '#5A430F'}!important;
   border-radius:8px!important;
 }}
 [data-testid="stSidebar"] [data-testid="stMultiSelect"] svg {{
   background:transparent!important;
-  color:{'#D7E2EC' if DARK else '#425466'}!important;
-  fill:{'#D7E2EC' if DARK else '#425466'}!important;
+  color:{'#D8D2C2' if DARK else '#5C5648'}!important;
+  fill:{'#D8D2C2' if DARK else '#5C5648'}!important;
 }}
+
+/* ===== PREMIUM LAYER: champagne-gold on obsidian ===== */
+.stApp{{background:radial-gradient(1200px 600px at 85% -10%,{ACCENT_SOFT},transparent 60%),radial-gradient(900px 500px at -10% 110%,{ACCENT_SOFT},transparent 55%),var(--av-bg)!important}}
+::-webkit-scrollbar{{width:10px;height:10px}}::-webkit-scrollbar-track{{background:transparent}}
+::-webkit-scrollbar-thumb{{background:{LINE};border-radius:8px}}::-webkit-scrollbar-thumb:hover{{background:{ACCENT}}}
+.av-mark{{background:linear-gradient(135deg,#F1D9A0 0%,{ACCENT} 55%,#A8823A 100%)!important;color:#14100A!important;box-shadow:0 6px 18px rgba(212,175,106,.28)}}
+.av-brand-name{{letter-spacing:3px!important}}
+.av-kicker,.av-hero-tag{{letter-spacing:3px!important}}
+.av-title{{background:linear-gradient(90deg,{TEXT} 30%,{ACCENT} 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}}
+.av-hero{{position:relative;overflow:hidden;border-radius:20px!important}}
+.av-hero::before{{content:"";position:absolute;inset:0 0 auto 0;height:2px;background:linear-gradient(90deg,transparent,{ACCENT},transparent)}}
+.av-hero::after{{content:"";position:absolute;right:-80px;top:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,{ACCENT_SOFT},transparent 70%)}}
+.av-section{{position:relative;padding-left:14px}}
+.av-section::before{{content:"";position:absolute;left:0;top:.18em;bottom:.18em;width:3px;border-radius:3px;background:linear-gradient(180deg,{ACCENT},transparent)}}
+.av-kpi,.av-panel{{transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;border-radius:16px!important}}
+.av-kpi{{position:relative;overflow:hidden}}
+.av-kpi::before{{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,{ACCENT},transparent)}}
+.av-kpi:hover,.av-panel:hover{{transform:translateY(-2px);border-color:{ACCENT}!important;box-shadow:0 14px 36px rgba(0,0,0,.30),0 0 0 1px rgba(212,175,106,.18)!important}}
+.av-kpi-value{{letter-spacing:.3px}}
+.stButton button,.stDownloadButton button,[data-testid="stSidebar"] [data-testid="stFormSubmitButton"] button{{background:linear-gradient(135deg,#F1D9A0 0%,{ACCENT} 60%,#B08D45 100%)!important;border:0!important;letter-spacing:.4px;transition:filter .2s ease,transform .2s ease,box-shadow .2s ease}}
+.stButton button:hover,.stDownloadButton button:hover,[data-testid="stSidebar"] [data-testid="stFormSubmitButton"] button:hover{{filter:brightness(1.06)!important;transform:translateY(-1px);box-shadow:0 8px 22px rgba(212,175,106,.30)!important}}
+[data-testid="stSidebar"]{{background:linear-gradient(180deg,{'#0C0F15' if DARK else '#EFEAE0'},{'#090B10' if DARK else '#E9E3D6'})!important}}
+[data-testid="stSidebar"] [data-baseweb="select"] > div:focus-within,[data-testid="stSidebar"] input:focus{{border-color:{ACCENT}!important;box-shadow:0 0 0 1px {ACCENT}!important}}
+div[data-testid="stDataFrame"]{{box-shadow:0 8px 26px rgba(0,0,0,.18)}}
+[data-testid="stTabs"] [data-baseweb="tab"]{{color:{MUTED}!important;font-weight:600}}
+[data-testid="stTabs"] [aria-selected="true"]{{color:{ACCENT}!important}}
+[data-testid="stTabs"] [data-baseweb="tab-highlight"]{{background-color:{ACCENT}!important}}
+a{{color:{ACCENT}!important}}
 </style>
 """, unsafe_allow_html=True)
 
@@ -459,7 +487,7 @@ def show_table(data, height=390):
 default_df, default_source = load_data()
 with st.sidebar:
     st.markdown('<div class="av-brand"><div class="av-mark">◈</div><div><div class="av-brand-name">AUTOVISTA</div><div class="av-brand-sub">MOBILITY INTELLIGENCE</div></div></div>', unsafe_allow_html=True)
-    st.markdown('<div class="av-kicker" style="color:#A8B7C5;margin-bottom:9px">DATA SOURCE</div>', unsafe_allow_html=True)
+    st.markdown('<div class="av-kicker" style="color:#B4AFA0;margin-bottom:9px">DATA SOURCE</div>', unsafe_allow_html=True)
     uploaded = st.file_uploader("Import vehicle sales CSV", type=["csv"])
     if uploaded:
         try:
@@ -498,7 +526,7 @@ def prepare_dataset(raw_frame):
 
 df = prepare_dataset(raw)
 with st.sidebar:
-    st.markdown('<div class="av-kicker" style="color:#A8B7C5;margin:20px 0 9px">REPORT FILTERS</div>', unsafe_allow_html=True)
+    st.markdown('<div class="av-kicker" style="color:#B4AFA0;margin:20px 0 9px">REPORT FILTERS</div>', unsafe_allow_html=True)
     dates = df["order_date"].dropna()
     brands = sorted(df.brand.dropna().astype(str).unique())
     bodies = sorted(df.category.dropna().astype(str).unique())
@@ -543,7 +571,7 @@ with st.sidebar:
         apply_filters = st.form_submit_button("Apply all filters", use_container_width=True)
     
     
-    st.markdown(f'<div style="font-size:.7rem;color:#A8B7C5;margin-top:12px">{len(df):,} source records · {source}</div>', unsafe_allow_html=True)
+    st.markdown(f'<div style="font-size:.7rem;color:#B4AFA0;margin-top:12px">{len(df):,} source records · {source}</div>', unsafe_allow_html=True)
 
 # Apply only dimensions that the user has narrowed. Empty selections mean "all",
 # so a first load or a cleared multiselect can never blank the report.
@@ -619,7 +647,7 @@ with left:
     st.markdown('<div class="av-panel"><div class="av-panel-title">Revenue trajectory</div><div class="av-panel-note">Monthly net revenue · INR</div>', unsafe_allow_html=True)
     monthly = filtered.dropna(subset=["order_date"]).groupby("month",as_index=False).net_sales.sum()
     fig = px.area(monthly,x="month",y="net_sales",template=PLOT,labels={"month":"Month","net_sales":"Net revenue"},color_discrete_sequence=[ACCENT])
-    fig.update_traces(line_color=ACCENT,fillcolor="rgba(200,241,105,.16)" if DARK else "rgba(82,125,18,.12)",hovertemplate="%{x}<br>₹%{y:,.0f}<extra></extra>")
+    fig.update_traces(line_color=ACCENT,fillcolor="rgba(212,175,106,.16)" if DARK else "rgba(138,106,34,.12)",hovertemplate="%{x}<br>₹%{y:,.0f}<extra></extra>")
     chart_layout(fig,360)
     st.plotly_chart(fig,use_container_width=True)
     st.markdown('</div>',unsafe_allow_html=True)
@@ -629,7 +657,7 @@ with right:
     fig = px.pie(body,names="category",values="quantity",hole=.66,template=PLOT,color_discrete_sequence=PALETTE)
     fig.update_traces(
         textposition="inside", textinfo="percent",
-        textfont=dict(color="#17212B" if not DARK else "#10170B", size=12),
+        textfont=dict(color="#17212B" if not DARK else "#14100A", size=12),
         marker=dict(line=dict(color=SURFACE, width=3)),
         hovertemplate="<b>%{label}</b><br>%{value:,.0f} vehicles<br>%{percent}<extra></extra>",
     )
