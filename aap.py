@@ -42,13 +42,39 @@ p,.stCaption{{color:var(--av-muted)}}
 [data-testid="stSidebar"] [data-testid="stCaptionContainer"] *{{color:{MUTED}!important}}
 [data-testid="stSidebar"] [data-testid="stWidgetLabel"] *{{color:{MUTED}!important}}
 [data-testid="stSidebar"] [data-baseweb="select"]>div,
-[data-testid="stSidebar"] [data-testid="stDateInput"] input{{background:{'#192633' if DARK else '#FFFFFF'}!important;color:{'#F4F7FA' if DARK else '#17212B'}!important;-webkit-text-fill-color:{'#F4F7FA' if DARK else '#17212B'}!important;border:1px solid {'#405263' if DARK else '#CBD5DF'}!important;border-radius:10px!important}}
-[data-testid="stSidebar"] [data-testid="stDateInput"] input::placeholder{{color:{'#A7B4C0' if DARK else '#667583'}!important;-webkit-text-fill-color:{'#A7B4C0' if DARK else '#667583'}!important}}
-[data-testid="stSidebar"] [data-testid="stDateInput"] button{{background:{'#192633' if DARK else '#FFFFFF'}!important;color:{'#F4F7FA' if DARK else '#17212B'}!important}}
-[data-testid="stSidebar"] [data-testid="stDateInput"] input,
-[data-testid="stSidebar"] [data-testid="stDateInput"] input *{{color:{TEXT}!important;-webkit-text-fill-color:{TEXT}!important;opacity:1!important}}
-[data-testid="stSidebar"] [data-testid="stDateInput"] svg{{fill:{TEXT}!important;color:{TEXT}!important}}
-[data-testid="stSidebar"] [data-testid="stDateInput"] button svg{{fill:{TEXT}!important;color:{TEXT}!important}}
+[data-testid="stSidebar"] [data-testid="stDateInput"] input{{
+  background:#FFFFFF!important;
+  color:#17212B!important;
+  -webkit-text-fill-color:#17212B!important;
+  caret-color:#17212B!important;
+  opacity:1!important;
+  border:1px solid {'#526577' if DARK else '#CBD5DF'}!important;
+  border-radius:10px!important;
+}}
+[data-testid="stSidebar"] [data-testid="stDateInput"] input::placeholder{{
+  color:#667583!important;
+  -webkit-text-fill-color:#667583!important;
+  opacity:1!important;
+}}
+[data-testid="stSidebar"] [data-testid="stDateInput"] button{{
+  background:#FFFFFF!important;
+  color:#17212B!important;
+  border:0!important;
+}}
+[data-testid="stSidebar"] [data-testid="stDateInput"] button svg{{
+  fill:#17212B!important;
+  color:#17212B!important;
+  stroke:#17212B!important;
+}}
+[data-testid="stSidebar"] [data-testid="stDateInput"] [data-baseweb="input"],
+[data-testid="stSidebar"] [data-testid="stDateInput"] [data-baseweb="input"] *{{
+  color:#17212B!important;
+  -webkit-text-fill-color:#17212B!important;
+  opacity:1!important;
+}}
+[data-testid="stSidebar"] [data-testid="stDateInput"] [role="button"]{{
+  color:#17212B!important;
+}}
 [data-testid="stSidebar"] [data-testid="stFormSubmitButton"] button,
 [data-testid="stSidebar"] [data-testid="stForm"] button[kind="primaryFormSubmit"],
 [data-testid="stSidebar"] button[kind="primaryFormSubmit"]{{background:{ACCENT}!important;color:{'#11170B' if DARK else '#FFFFFF'}!important;-webkit-text-fill-color:{'#11170B' if DARK else '#FFFFFF'}!important;border:1px solid {ACCENT}!important;border-radius:10px!important;font-weight:800!important;min-height:44px!important;opacity:1!important;visibility:visible!important;box-shadow:0 4px 14px rgba(0,0,0,.14)!important}}
