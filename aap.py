@@ -282,6 +282,64 @@ footer{{visibility:hidden}}
 .av-kpi,.av-panel {{
   box-shadow:0 8px 26px rgba(10,25,40,{'0.22' if DARK else '0.07'})!important;
 }}
+
+/* Premium multiselect styling: remove default red chips and dark input slivers */
+[data-testid="stSidebar"] [data-baseweb="select"] > div {{
+  background:{'#172638' if DARK else '#FFFFFF'}!important;
+  border:1px solid {('#40556A' if DARK else '#C7D3DE')}!important;
+  border-radius:11px!important;
+  min-height:46px!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.035)!important;
+}}
+[data-testid="stSidebar"] [data-baseweb="select"] [data-baseweb="tag"] {{
+  background:{'#C8F169' if DARK else '#E4F1D5'}!important;
+  border:1px solid {('#C8F169' if DARK else '#B7D49A')}!important;
+  border-radius:8px!important;
+  margin:3px 4px 3px 0!important;
+  box-shadow:none!important;
+}}
+[data-testid="stSidebar"] [data-baseweb="select"] [data-baseweb="tag"] *,
+[data-testid="stSidebar"] [data-baseweb="select"] [data-baseweb="tag"] span {{
+  color:{'#17212B' if DARK else '#29451A'}!important;
+  -webkit-text-fill-color:{'#17212B' if DARK else '#29451A'}!important;
+  font-weight:650!important;
+  opacity:1!important;
+}}
+[data-testid="stSidebar"] [data-baseweb="select"] [data-baseweb="tag"] svg {{
+  color:{'#34452A' if DARK else '#42652B'}!important;
+  fill:{'#34452A' if DARK else '#42652B'}!important;
+  stroke:{'#34452A' if DARK else '#42652B'}!important;
+}}
+[data-testid="stSidebar"] [data-baseweb="select"] input {{
+  background:transparent!important;
+  color:{'#F8FAFC' if DARK else '#101C2C'}!important;
+  -webkit-text-fill-color:{'#F8FAFC' if DARK else '#101C2C'}!important;
+  box-shadow:none!important;
+  min-width:24px!important;
+}}
+[data-testid="stSidebar"] [data-baseweb="select"] [role="combobox"] {{
+  background:transparent!important;
+  color:{'#F8FAFC' if DARK else '#101C2C'}!important;
+}}
+[data-testid="stSidebar"] [data-baseweb="select"] svg {{
+  color:{'#D7E2EC' if DARK else '#425466'}!important;
+  fill:{'#D7E2EC' if DARK else '#425466'}!important;
+}}
+[data-testid="stSidebar"] [data-baseweb="select"] [aria-label*="Clear"],
+[data-testid="stSidebar"] [data-baseweb="select"] [aria-label*="clear"] {{
+  color:{'#D7E2EC' if DARK else '#425466'}!important;
+}}
+[data-baseweb="popover"] [role="listbox"],
+[data-baseweb="popover"] [role="option"] {{
+  background:{'#172638' if DARK else '#FFFFFF'}!important;
+  color:{'#F8FAFC' if DARK else '#101C2C'}!important;
+}}
+[data-baseweb="popover"] [role="option"]:hover {{
+  background:{'#294158' if DARK else '#EDF4E7'}!important;
+}}
+[data-baseweb="popover"] [role="option"] * {{
+  color:{'#F8FAFC' if DARK else '#101C2C'}!important;
+}}
 </style>
 """, unsafe_allow_html=True)
 
