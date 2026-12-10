@@ -74,6 +74,9 @@ p,.stCaption{{color:var(--av-muted)}}
 div[data-testid="stDataFrame"]{{border:1px solid var(--av-line);border-radius:12px;overflow:hidden}}
 .stButton button,.stDownloadButton button{{background:{ACCENT}!important;color:{'#11170B' if DARK else '#FFFFFF'}!important;border:1px solid {ACCENT}!important;border-radius:9px!important;font-weight:700!important}}
 .stButton button:hover,.stDownloadButton button:hover{{filter:brightness(.94);box-shadow:0 5px 18px rgba(82,125,18,.15)}}
+.stButton button *, .stDownloadButton button *{{color:{'#11170B' if DARK else '#FFFFFF'}!important;-webkit-text-fill-color:{'#11170B' if DARK else '#FFFFFF'}!important}}
+[data-testid="stDataFrame"] [role="columnheader"]{{font-weight:700!important}}
+[data-testid="stDataFrame"] [role="gridcell"]{{font-size:12px!important}}
 hr{{border-color:var(--av-line)}}
 footer{{visibility:hidden}}
 /* Hide the Streamlit in-app toolbar; Cloud's separate Manage app control is platform-owned. */
@@ -108,6 +111,37 @@ def chart_layout(fig, height=350, showlegend=None):
     if showlegend is not None:
         fig.update_layout(showlegend=showlegend)
     return fig
+
+def show_table(data, height=390):
+    """Render a compact table using the active dashboard palette."""
+    styled = (
+        data.style
+        .set_properties(**{
+            "background-color": SURFACE,
+            "color": TEXT,
+            "border-color": LINE,
+            "font-size": "12px",
+            "padding": "9px 12px",
+        })
+        .set_table_styles([
+            {"selector": "th", "props": [
+                ("background-color", SURFACE2),
+                ("color", TEXT),
+                ("font-weight", "700"),
+                ("border-color", LINE),
+                ("padding", "10px 12px"),
+                ("text-align", "left"),
+            ]},
+            {"selector": "td", "props": [
+                ("border-color", LINE),
+                ("color", TEXT),
+            ]},
+            {"selector": "tr:hover td", "props": [
+                ("background-color", ACCENT_SOFT),
+            ]},
+        ])
+    )
+    st.dataframe(styled, use_container_width=True, hide_index=True, height=height)
 
 # Sidebar: data source and filters only. All report sections are on one scrollable page.
 default_df, default_source = load_data()
@@ -204,8 +238,18 @@ with left:
 with right:
     st.markdown('<div class="av-panel"><div class="av-panel-title">Vehicle mix</div><div class="av-panel-note">Units by body style</div>', unsafe_allow_html=True)
     body = filtered.groupby("category",as_index=False).quantity.sum()
-    fig = px.pie(body,names="category",values="quantity",hole=.68,template=PLOT,color_discrete_sequence=PALETTE)
-    fig.update_traces(textposition="inside",textinfo="percent",textfont=dict(color=TEXT))
+    fig = px.pie(body,names="category",values="quantity",hole=.66,template=PLOT,color_discrete_sequence=PALETTE)
+    fig.update_traces(
+        textposition="inside", textinfo="percent",
+        textfont=dict(color="#17212B" if not DARK else "#10170B", size=12),
+        marker=dict(line=dict(color=SURFACE, width=3)),
+        hovertemplate="<b>%{label}</b><br>%{value:,.0f} vehicles<br>%{percent}<extra></extra>",
+    )
+    fig.update_layout(
+        annotations=[dict(text=f"<b>{filtered.quantity.sum():,.0f}</b><br><span style='font-size:11px'>UNITS</span>",
+                           x=0.5,y=0.5,showarrow=False,font=dict(color=TEXT,size=19))],
+        legend=dict(orientation="h",y=-0.08,x=0.5,xanchor="center",font=dict(color=TEXT,size=11)),
+    )
     chart_layout(fig,360)
     st.plotly_chart(fig,use_container_width=True)
     st.markdown('</div>',unsafe_allow_html=True)
@@ -244,15 +288,15 @@ with right:
 
 section("Manufacturer & model performance", "Top 15 model combinations by vehicle volume")
 model_summary = filtered.groupby(["brand","product","segment"],as_index=False).agg(units=("quantity","sum"),net_revenue=("net_sales","sum"),average_price=("unit_price","mean")).sort_values("units",ascending=False).head(15)
-st.dataframe(model_summary,use_container_width=True,hide_index=True)
+show_table(model_summary, height=390)
 
 section("Vehicle specification catalogue", "Distinct model and variant combinations in the selected dataset")
 spec_cols = ["brand","product","segment","category","model_year","variant","fuel_type","transmission","engine_cc","horsepower","mileage_kmpl","exterior_color","seating_capacity","unit_price"]
-st.dataframe(filtered[spec_cols].drop_duplicates().sort_values(["brand","product"]),use_container_width=True,hide_index=True)
+show_table(filtered[spec_cols].drop_duplicates().sort_values(["brand","product"]), height=430)
 
 section("Transaction data explorer", f"{len(filtered):,} filtered transactions · inspect and export the underlying data")
 transaction_cols = ["order_date","order_id","brand","product","category","segment","model_year","variant","fuel_type","transmission","engine_cc","horsepower","mileage_kmpl","exterior_color","seating_capacity","city","quantity","unit_price","discount_rate","net_sales"]
-st.dataframe(filtered[transaction_cols],use_container_width=True,hide_index=True)
+show_table(filtered[transaction_cols], height=470)
 d1,d2 = st.columns(2)
 d1.download_button("Download filtered transactions",filtered.to_csv(index=False).encode("utf-8"),"autovista_filtered.csv","text/csv",use_container_width=True)
 d2.download_button("Download complete dataset",df.to_csv(index=False).encode("utf-8"),"autovista_full_dataset.csv","text/csv",use_container_width=True)
