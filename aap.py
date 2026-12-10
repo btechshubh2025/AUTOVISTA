@@ -62,6 +62,66 @@ div[data-testid="stDataFrame"]{border:1px solid #293541;border-radius:12px;overf
 [data-testid="stAlert"]{background:#17222b;border:1px solid #34414b;color:#e8edf0}
 footer{visibility:hidden}
 @media(max-width:850px){.block-container{padding:1rem 1rem 2rem}.page-title{font-size:1.55rem}.hero{padding:19px}}
+
+/* ---------- Theme-safe polish: light + dark ---------- */
+/* Streamlit theme attribute is applied to body; keep the app readable in either mode. */
+body[data-theme="light"]{
+  --bg:#f4f6f8;--surface:#ffffff;--surface2:#eef2f5;--line:#dce3e9;
+  --text:#17212b;--muted:#596875;--lime:#527d12;--lime2:#42650d;
+}
+body[data-theme="dark"]{
+  --bg:#0b0f14;--surface:#121922;--surface2:#18222d;--line:#263341;
+  --text:#f3f6f8;--muted:#a8b4bf;--lime:#c8f169;--lime2:#a9d94b;
+}
+/* Keep the brand and page titles visible in both themes. */
+.brand-title,.page-title,h1,h2,h3{color:var(--text)!important}
+.brand-title{color:#fff!important}
+.page-title{color:var(--text)!important}
+body[data-theme="dark"] .page-title,
+body[data-theme="dark"] h1,body[data-theme="dark"] h2,body[data-theme="dark"] h3{color:#f5f7f8!important}
+body[data-theme="light"] .page-title,
+body[data-theme="light"] h1,body[data-theme="light"] h2,body[data-theme="light"] h3{color:#17212b!important}
+body[data-theme="light"] .stApp{background:#f4f6f8!important;color:#17212b!important}
+body[data-theme="light"] [data-testid="stHeader"]{background:rgba(244,246,248,.96)!important}
+body[data-theme="light"] p{color:#596875}
+body[data-theme="light"] .section,body[data-theme="light"] .panel-title{color:#17212b!important}
+body[data-theme="light"] .section small,body[data-theme="light"] .panel-note{color:#657482!important}
+body[data-theme="light"] .metric{background:#fff!important;border-color:#dce3e9!important;box-shadow:0 5px 18px rgba(25,42,58,.045)}
+body[data-theme="light"] .metric-label{color:#647382!important}
+body[data-theme="light"] .metric-value{color:#17212b!important}
+body[data-theme="light"] .metric-note{color:#647382!important}
+body[data-theme="light"] .hero{background:linear-gradient(115deg,#eaf0f4,#f1f5ec)!important;border-color:#dce5d5!important}
+body[data-theme="light"] .hero-head{color:#17212b!important}
+body[data-theme="light"] .hero-copy{color:#586875!important}
+body[data-theme="light"] .hero-tag,body[data-theme="light"] .eyebrow{color:#527d12!important}
+body[data-theme="light"] [data-testid="stSidebar"]{background:#111a24!important}
+body[data-theme="light"] [data-testid="stSidebar"] *{color:#e8edf1}
+body[data-theme="light"] [data-testid="stSidebar"] label{color:#c4ced6!important}
+body[data-theme="light"] [data-testid="stSidebar"] [data-testid="stDateInput"] input,
+body[data-theme="light"] [data-testid="stSidebar"] [data-baseweb="select"]>div{background:#fff!important;color:#17212b!important;-webkit-text-fill-color:#17212b!important;border-color:#cbd5df!important}
+body[data-theme="light"] [data-testid="stSidebar"] [data-testid="stDateInput"] button{background:#fff!important;color:#17212b!important}
+body[data-theme="light"] [data-testid="stSidebar"] [data-testid="stDateInput"] button svg{fill:#17212b!important}
+body[data-theme="dark"] [data-testid="stSidebar"] [data-testid="stDateInput"] input{background:#18222d!important;color:#f2f5f7!important;-webkit-text-fill-color:#f2f5f7!important}
+body[data-theme="dark"] [data-testid="stSidebar"] [data-testid="stDateInput"] button{background:#18222d!important;color:#f2f5f7!important}
+body[data-theme="dark"] .page-title{color:#fff!important}
+/* Calendar popover always uses a high-contrast light surface in either app theme. */
+[data-baseweb="popover"],[data-baseweb="calendar"]{background:#fff!important;color:#17212b!important}
+[data-baseweb="popover"] *,[data-baseweb="calendar"] *{color:#17212b!important}
+[data-baseweb="calendar"] button:hover{background:#e8f0db!important}
+[data-baseweb="calendar"] [aria-selected="true"]{background:#527d12!important;color:#fff!important}
+/* Inputs and menus: readable selected values, placeholders and dropdown options. */
+[data-baseweb="select"]>div,[data-baseweb="input"]>div{border-radius:9px!important}
+[data-baseweb="menu"],[role="listbox"]{background:#fff!important;color:#17212b!important}
+[data-baseweb="menu"] *,[role="listbox"] *{color:#17212b!important}
+/* Hide Streamlit's Edit / Manage controls where they are injected into the app toolbar. */
+[data-testid="stToolbar"] button[title*="Edit"],
+[data-testid="stToolbar"] button[aria-label*="Edit"],
+[data-testid="stToolbar"] button[title*="Manage"],
+[data-testid="stToolbar"] button[aria-label*="Manage"],
+button[title="Edit"],button[title="Manage"]{display:none!important}
+/* Consistent focus and keyboard states. */
+button:focus-visible,input:focus-visible,[role="radio"]:focus-visible{outline:2px solid #8fbf39!important;outline-offset:2px!important}
+
 </style>
 """,unsafe_allow_html=True)
 
