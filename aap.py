@@ -198,7 +198,15 @@ with st.sidebar:
         engine_range = st.slider("Engine displacement (cc)", min_value=engine_min, max_value=engine_max, value=(engine_min, engine_max), step=max(1.0, (engine_max-engine_min)/100)) if engine_min < engine_max else (engine_min, engine_max)
         mileage_min, mileage_max = float(df.mileage_kmpl.min()), float(df.mileage_kmpl.max())
         mileage_range = st.slider("Mileage (km/l)", min_value=mileage_min, max_value=mileage_max, value=(mileage_min, mileage_max), step=max(.1, (mileage_max-mileage_min)/100)) if mileage_min < mileage_max else (mileage_min, mileage_max)
-        query = st.text_input("Search order / model", placeholder="e.g. CAR00012, Nexon, Honda")
+        hp_min, hp_max = float(df.horsepower.min()), float(df.horsepower.max())
+        horsepower_range = st.slider("Power (HP)", min_value=hp_min, max_value=hp_max, value=(hp_min, hp_max), step=max(1.0, (hp_max-hp_min)/100)) if hp_min < hp_max else (hp_min, hp_max)
+        qty_min, qty_max = float(df.quantity.min()), float(df.quantity.max())
+        quantity_range = st.slider("Units per transaction", min_value=qty_min, max_value=qty_max, value=(qty_min, qty_max), step=1.0) if qty_min < qty_max else (qty_min, qty_max)
+        discount_min, discount_max = float(df.discount_rate.min()), float(df.discount_rate.max())
+        discount_range = st.slider("Discount (%)", min_value=discount_min*100, max_value=discount_max*100, value=(discount_min*100, discount_max*100), step=1.0) if discount_min < discount_max else (discount_min*100, discount_max*100)
+        seats = sorted(df.seating_capacity.dropna().astype(int).unique().tolist())
+        fseats = st.multiselect("Seating capacity", seats, default=seats)
+        query = st.text_input("Search order / model / brand / city", placeholder="e.g. CAR00012, Nexon, Honda, Jaipur")
         apply_filters = st.form_submit_button("Apply all filters", use_container_width=True)
     st.markdown(f'<div style="font-size:.7rem;color:#A8B7C5;margin-top:12px">{len(df):,} source records · {source}</div>', unsafe_allow_html=True)
 
@@ -212,11 +220,16 @@ filtered = filtered[
     filtered.variant.isin(fvariants) & filtered.exterior_color.isin(fcolors) &
     filtered.model_year.isin(fyears) & filtered.unit_price.between(price_range[0], price_range[1]) &
     filtered.engine_cc.between(engine_range[0], engine_range[1]) &
-    filtered.mileage_kmpl.between(mileage_range[0], mileage_range[1])
+    filtered.mileage_kmpl.between(mileage_range[0], mileage_range[1]) &
+    filtered.horsepower.between(horsepower_range[0], horsepower_range[1]) &
+    filtered.quantity.between(quantity_range[0], quantity_range[1]) &
+    filtered.discount_rate.between(discount_range[0]/100, discount_range[1]/100) &
+    filtered.seating_capacity.isin(fseats)
 ]
 if query.strip():
     term = query.strip().lower()
-    filtered = filtered[filtered.order_id.astype(str).str.lower().str.contains(term, na=False) | filtered.product.astype(str).str.lower().str.contains(term, na=False) | filtered.brand.astype(str).str.lower().str.contains(term, na=False)]
+    searchable = filtered[["order_id","product","brand","city","variant"]].astype(str).apply(lambda col: col.str.lower().str.contains(term, na=False))
+    filtered = filtered[searchable.any(axis=1)]
 if filtered.empty:
     st.warning("No records match the selected filters. Adjust the filters in the sidebar.")
     st.stop()
