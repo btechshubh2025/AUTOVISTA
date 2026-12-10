@@ -122,6 +122,63 @@ button[title="Edit"],button[title="Manage"]{display:none!important}
 /* Consistent focus and keyboard states. */
 button:focus-visible,input:focus-visible,[role="radio"]:focus-visible{outline:2px solid #8fbf39!important;outline-offset:2px!important}
 
+
+/* === AUTOVISTA contrast repair (Streamlit/BaseWeb + Plotly) === */
+:root{color-scheme:dark}
+.stApp,[data-testid="stAppViewContainer"]{background:#0b0f14!important;color:#f3f6f8!important}
+[data-testid="stSidebar"]{background:#0e141c!important}
+[data-testid="stSidebar"] *{color:#e8edf1}
+[data-testid="stSidebar"] .brand-title{color:#ffffff!important}
+[data-testid="stSidebar"] .side-label{color:#91a2b2!important}
+/* Date input: readable value, placeholder, icon and focus in dark mode */
+[data-testid="stSidebar"] [data-testid="stDateInput"] input{
+ background:#18222d!important;color:#f4f7fa!important;
+ -webkit-text-fill-color:#f4f7fa!important;border:1px solid #526273!important;
+ caret-color:#c8f169!important
+}
+[data-testid="stSidebar"] [data-testid="stDateInput"] input::placeholder{
+ color:#aebbc7!important;-webkit-text-fill-color:#aebbc7!important;opacity:1!important
+}
+[data-testid="stSidebar"] [data-testid="stDateInput"] button,
+[data-testid="stSidebar"] [data-testid="stDateInput"] button svg{
+ background:#18222d!important;color:#f4f7fa!important;fill:#f4f7fa!important
+}
+/* Multi-select: remove default red chips and low-contrast white field */
+[data-testid="stSidebar"] [data-baseweb="select"]>div{
+ background:#18222d!important;border:1px solid #526273!important;color:#f4f7fa!important
+}
+[data-testid="stSidebar"] [data-baseweb="select"] input{
+ color:#f4f7fa!important;-webkit-text-fill-color:#f4f7fa!important
+}
+[data-testid="stSidebar"] [data-baseweb="tag"]{
+ background:#c8f169!important;color:#11170b!important;border:0!important
+}
+[data-testid="stSidebar"] [data-baseweb="tag"] *,
+[data-testid="stSidebar"] [data-baseweb="tag"] svg{
+ color:#11170b!important;fill:#11170b!important
+}
+[data-testid="stSidebar"] [data-baseweb="select"] [aria-label="Clear all"],
+[data-testid="stSidebar"] [data-baseweb="select"] svg{color:#dce5ec!important;fill:#dce5ec!important}
+/* Calendar popup: light surface with dark readable date labels */
+[data-baseweb="popover"],[data-baseweb="calendar"]{background:#ffffff!important;color:#17212b!important}
+[data-baseweb="calendar"] *{color:#17212b!important}
+[data-baseweb="calendar"] button{background:#ffffff!important}
+[data-baseweb="calendar"] button:hover{background:#edf5df!important}
+[data-baseweb="calendar"] [aria-selected="true"],
+[data-baseweb="calendar"] [aria-selected="true"] *{background:#527d12!important;color:#ffffff!important}
+/* Page title / headings and helper text must remain readable */
+.page-title,h1,h2,h3,.section,.panel-title{color:#f3f6f8!important}
+.page-desc,.panel-note,.section small,.metric-note{color:#a8b4bf!important}
+.brand-title{color:#ffffff!important}
+/* Buttons and upload controls */
+.stButton button,.stDownloadButton button,
+[data-testid="stFileUploader"] button{
+ background:#c8f169!important;color:#10150b!important;border:1px solid #c8f169!important
+}
+.stButton button:hover,.stDownloadButton button:hover{background:#b5e653!important;color:#10150b!important}
+/* Ensure chart container does not dim its SVG labels */
+[data-testid="stPlotlyChart"]{opacity:1!important}
+
 </style>
 """,unsafe_allow_html=True)
 
@@ -207,6 +264,14 @@ if page=="Overview":
         fig=px.area(monthly,x="month",y="net_sales",template="plotly_dark",labels={"month":"Month","net_sales":"Net revenue"})
         fig.update_traces(line_color="#c8f169",fillcolor="rgba(200,241,105,.12)",hovertemplate="%{x}<br>₹%{y:,.0f}<extra></extra>")
         fig.update_layout(height=330,margin=dict(l=8,r=8,t=15,b=8),paper_bgcolor="#121922",plot_bgcolor="#121922",font_color="#aab5bf",yaxis=dict(gridcolor="#263341"),xaxis=dict(gridcolor="#121922"))
+
+        fig.update_layout(
+            font=dict(family="DM Sans, sans-serif",size=12,color="#e8edf1"),
+            xaxis=dict(tickfont=dict(color="#c3ced8"),title_font=dict(color="#e8edf1"),gridcolor="#33414f",zerolinecolor="#33414f"),
+            yaxis=dict(tickfont=dict(color="#c3ced8"),title_font=dict(color="#e8edf1"),gridcolor="#33414f",zerolinecolor="#33414f"),
+            legend=dict(font=dict(color="#e8edf1")),
+            hoverlabel=dict(bgcolor="#18222d",font_color="#ffffff",bordercolor="#526273")
+        )
         st.plotly_chart(fig,use_container_width=True)
     with b:
         st.markdown('<div class="panel-title">Vehicle mix</div><div class="panel-note">Share by body style</div>',unsafe_allow_html=True)
